@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<!--
+  © 2026 CLICK Digital Agency. All rights reserved.
+  Concept website: design, code and the text written by CLICK may not be copied, modified or reused
+  without written permission from CLICK. Business names, logos, photos and prices belong to their owners.
+-->
+<html lang="ar" dir="rtl" data-default-lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="copyright" content="© 2026 CLICK Digital Agency. All rights reserved.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.title">كمبودي للعود والعطور | بركة الموز، نزوى</title>
+  <meta name="description" content="أدهان عود وأخشاب عود وعطور ومسك من كمبودي في بركة الموز. اختر ما يناسبك بالأسعار، مع توصيل مجاني داخل سلطنة عُمان." data-i18n-attr="content:meta.description">
+  <!-- Concept preview: kept out of Google until the client approves. At launch: "index, follow" and remove the concept notice. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#131211">
+  <link rel="canonical" href="https://od-hub225.github.io/cambodi-oud-oman/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="كمبودي للعود والعطور | بركة الموز، نزوى" data-i18n-attr="content:meta.title">
+  <meta property="og:description" content="أدهان عود وأخشاب عود وعطور ومسك من كمبودي في بركة الموز. اختر ما يناسبك بالأسعار، مع توصيل مجاني داخل سلطنة عُمان." data-i18n-attr="content:meta.description">
+  <meta property="og:image" content="https://od-hub225.github.io/cambodi-oud-oman/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;600;700&family=Marcellus&family=Reem+Kufi:wght@500;600&display=swap">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","url":"https://od-hub225.github.io/cambodi-oud-oman/","image":"https://od-hub225.github.io/cambodi-oud-oman/assets/img/og.jpg","@type":"Store","name":"Cambodi Oud & Perfumes","alternateName":"كمبودي للعود والعطور","telephone":"+96890155580","address":{"@type":"PostalAddress","addressLocality":"Birkat Al Mouz, Nizwa","addressCountry":"OM"},"sameAs":["https://www.instagram.com/cambodi.968/"]}
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ---------- BASE (keep) ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }   /* without this, display rules beat the hidden attribute (the concept notice's dismiss silently failed) */
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+    body { margin: 0; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    img, svg, video { display: block; max-width: 100%; height: auto; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    [tabindex="-1"]:focus { outline: none; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Arabic needs room: taller lines, no tracking, no fake italics, no uppercase tricks. */
+    :lang(ar) { letter-spacing: 0 !important; font-style: normal; }
+    :lang(ar) body { line-height: 1.75; }
+    :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.3; }
+
+    /* Use logical properties everywhere (margin-inline-start, padding-inline, inset-inline-end, text-align: start)
+       so the layout mirrors itself in RTL. Flip arrows that point "forward": */
+    [dir="rtl"] .icon-forward { transform: scaleX(-1); }
+
+    /* Motion: use these curves, never ease-in or "transition: all". Put hover movement inside
+       @media (hover: hover) and (pointer: fine). Durations: references/design-skills.md. */
+    :root { --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1); }
+    /* Press feedback. A design rule that sets its own transition on a button must include "scale 160ms var(--ease-out)". */
+    @media (prefers-reduced-motion: no-preference) {
+      button, .btn, [data-book] { transition: scale 160ms var(--ease-out); }
+      button:not(:disabled):active, .btn:active, [data-book]:active { scale: .97; }
+    }
+
+    /* Safe reveal: content is visible unless JS is running AND the user allows motion.
+       Never put .reveal on anything in the first screen (hero headline, hero CTA, header). */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
+      .reveal { transition: opacity .7s ease, transform .7s var(--ease-out); }
+    }
+
+    /* Concept notice (keep, restyle to match the site; it must stay readable and must not cover the phone bar) */
+    .concept-note { position: fixed; z-index: 60; inset-block-end: 16px; inset-inline-start: 16px; display: flex; align-items: center; gap: 10px;
+      max-width: calc(100vw - 110px); padding: 8px 10px 8px 14px; border-radius: 999px; font: 500 12px/1.4 system-ui, sans-serif;
+      background: rgba(20,20,20,.86); color: #fff; backdrop-filter: blur(6px); }
+    .concept-note a { color: inherit; text-underline-offset: 2px; }
+    .concept-note button { border: 0; background: transparent; color: inherit; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+    /* Booking: treatment, clinic, day and time, details; finished on the site */
+    .bk { position: fixed; inset: 0; z-index: 90; display: grid; align-items: end; }
+    .bk-scrim { position: absolute; inset: 0; background: var(--scrim); }
+    .bk-panel { position: relative; width: 100%; max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column; background: var(--paper); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.2); }
+    @media (min-width: 760px) { .bk { place-items: center; } .bk-panel { width: min(640px, 92vw); max-height: 88vh; border-radius: var(--r-lg); } }
+    .bk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 6px; }
+    .bk-head h2 { font-size: 30px; line-height: 1.15; }
+    html[lang="ar"] .bk-head h2 { font-size: 23px; line-height: 1.5; }
+    .bk-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; display: grid; place-items: center; cursor: pointer; flex: none; }
+    .bk-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 20px 10px; }
+    .bk-step { width: 100%; min-height: 44px; padding: 8px 0 0; border: 0; border-block-start: 3px solid var(--line); background: transparent; color: var(--muted); font-size: 13px; line-height: 1.3; text-align: start; cursor: pointer; }
+    .bk-step.is-done { border-color: var(--soft); color: var(--ink); }
+    .bk-step[aria-current="step"] { border-color: var(--act); color: var(--ink); font-weight: 600; }
+    .bk-step:disabled { cursor: default; }
+    .bk-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 20px; display: grid; gap: 20px; align-content: start; }
+    .bk fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; }
+    .bk-q { font-size: 19px; font-weight: 600; line-height: 1.4; }
+    .bk-q:focus { outline: none; }
+    .bk-gh { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .bk-group { display: grid; gap: 8px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt { position: relative; display: inline-flex; }
+    .opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .opt > span { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; padding: 8px 16px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--card); font-size: 15px; line-height: 1.3; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+    .opt input:hover + span { border-color: var(--act); }
+    .opt input:checked + span { background: var(--act); border-color: var(--act); color: var(--on-act); }
+    .opt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .opt input[type="checkbox"]:checked + span::before { content: "✓"; font-weight: 700; }
+    .bk-chosen { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
+    .bk-add { min-height: 44px; padding: 0; border: 0; background: none; color: var(--act); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .opts.col { display: grid; gap: 10px; }
+    .opt-card { display: block; }
+    .opt-card > span { display: grid; gap: 2px; width: 100%; padding: 14px 18px; border-radius: var(--r-sm); }
+    .opt-card small { font-size: 14px; opacity: .85; }
+    .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 520px) { .days { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+    .day { display: block; }
+    .day > span { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 72px; padding: 6px 2px; border-radius: var(--r-sm); text-align: center; line-height: 1.25; }
+    .day b { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .day small { font-size: 12.5px; }
+    .bk-field { display: grid; gap: 8px; }
+    .bk-field label:not(.bk-q) { font-size: 15px; font-weight: 600; }
+    .bk-field input, .bk-field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); font-size: 16px; line-height: 1.5; }
+    .bk-field textarea { resize: vertical; min-height: 84px; }
+    .bk-field input:focus, .bk-field textarea:focus { outline: 2px solid var(--act); outline-offset: 1px; border-color: var(--act); }
+    .bk-sum { display: grid; gap: 6px; }
+    .bk-sum dl { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding-inline: 16px; }
+    .bk-sum dl > div { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; padding-block: 8px; border-block-end: 1px solid var(--line); }
+    .bk-sum dl > div:last-child { border-block-end: 0; }
+    .bk-sum dt { font-size: 13.5px; color: var(--muted); }
+    .bk-sum dd { margin: 0; font-weight: 600; line-height: 1.45; grid-column: 1; }
+    .bk-edit { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--act); font-size: 14.5px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .bk-done { display: grid; gap: 10px; padding-block: 12px; }
+    .bk-err { margin: 0; padding-inline: 20px; color: var(--error); font-size: 15px; font-weight: 500; }
+    .bk-err:empty { display: none; }
+    .bk-foot { display: flex; gap: 10px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--line); }
+    .bk-foot .btn { flex: 1; }
+    .bk-foot [data-bk-back], .bk-foot [data-bk-done] { flex: 0 1 auto; }
+    ::selection { background: var(--act); color: var(--on-act); } .price, .day b, .opt { font-variant-numeric: tabular-nums; } .txt, .bk-chosen > span, .answer { min-width: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .opt > span { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, scale 160ms var(--ease-out); } .opt:active > span { scale: .97; }
+      .bk-panel { transition: translate 380ms var(--ease-drawer); } .bk-scrim, .menu { transition: opacity 240ms var(--ease-out); } .answer > * { transition: opacity 220ms var(--ease-out), translate 220ms var(--ease-out); }
+      @starting-style { .bk-panel { translate: 0 60px; } .bk-scrim, .menu { opacity: 0; } .answer > * { opacity: 0; translate: 0 8px; } }
+    }
+    .bk-head h2 { font-size: 26px; } html[lang="ar"] .bk-head h2 { font-size: 21px; }
+    .cal { display: grid; gap: 8px; } .cal-top { display: flex; align-items: center; justify-content: space-between; } .cal-top button:disabled { opacity: .35; cursor: default; }
+    .cal-wk, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; } .cal-wk small { font-size: 12px; color: var(--muted); }
+    .cell { display: block; } .cell > span { width: 100%; justify-content: center; padding: 0; border-radius: var(--r-sm); } .cell b { font-weight: 500; } .cell input:disabled { cursor: default; } .cell input:disabled + span { border-color: transparent !important; background: none; color: var(--muted); opacity: .5; }
+    .bk-ref { font-weight: 700; } .bk-acts { display: flex; flex-wrap: wrap; gap: 4px 22px; } .bk-line { display: block; } .bk-line small { font-weight: 400; color: var(--muted); font-size: 14px; } .bk-total { margin-block-start: 6px; } .bk-card { display: grid; gap: 6px; } .bk-card + .bk-card { margin-block-start: 18px; } .bk-demo { padding: 12px 16px; border-radius: var(--r-sm); background: var(--tint); } .opt small { font-size: 14px; } [aria-invalid] { border-color: var(--error) !important; }
+    .hint { color: var(--muted); font-size: 15px; line-height: 1.7; } #bk-phone { direction: ltr; } html[dir="rtl"] #bk-phone { text-align: right; }
+    h1, h2, h3, p, ol, ul, dl, blockquote, figure { margin: 0; padding: 0; } ol, ul { list-style: none; }
+    /* ---------- DESIGN: Cambodi's own shop, black marble, amber oil. Smoke rises from their burning oud and moves when you pass your hand through it ---------- */
+    :root { --paper: #131211; --card: #1D1B18; --ink: #F1EADF; --muted: #B9AD99; --line: #39332B; --act: #D99A2B; --act-d: #E9AE45; --on-act: #1A1206; --soft: #7A6E5C; --tint: #28241E; --error: #FF9F8E; --note: #2A2119; --lk: #E9B558; color-scheme: dark;
+      --scrim: rgba(0,0,0,.66); --r-sm: 3px; --r-lg: 3px; --r-pill: 3px; --gut: 20px; --gap: 96px; --disp: 'Marcellus', serif; --text: 'IBM Plex Sans', sans-serif; --text-en: 'IBM Plex Sans', sans-serif; --disp-ar: 'Reem Kufi', sans-serif; --text-ar: 'IBM Plex Sans Arabic', sans-serif; }
+    html[lang="ar"] { --disp: var(--disp-ar); --text: var(--text-ar); } html[lang="ar"] [lang="en"] { font-family: var(--text-en); }
+    body { font-family: var(--text); font-size: 17px; line-height: 1.65; color: var(--ink); background: var(--paper); } html[lang="ar"] body { font-size: 16.5px; line-height: 1.85; }
+    h1, h2, h3 { font-family: var(--disp); font-weight: var(--dw, 400); }
+    .bk-head h2, html[lang="ar"] .bk-head h2 { font-size: 24px; }
+    .wrap { width: min(1200px, 100% - 2 * var(--gut)); margin-inline: auto; } .sec { padding-block-start: var(--gap); }
+    .lead { color: var(--muted); max-width: 58ch; margin-block-start: 6px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 28px; border-radius: var(--r-pill); border: 1px solid transparent; font-weight: 700; font-size: 16px; line-height: 1.35; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, scale 160ms var(--ease-out); }
+    .btn-primary { background: var(--act); color: var(--on-act); } .btn-ghost { background: transparent; border-color: var(--soft); color: inherit; }
+    .link { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: var(--lk, var(--act)); font-weight: 700; text-underline-offset: 6px; text-decoration: underline; text-decoration-thickness: 1px; cursor: pointer; }
+    @media (hover: hover) and (pointer: fine) { .btn-primary:hover { background: var(--act-d); } .btn-ghost:hover { border-color: currentColor; } .link:hover { text-decoration-thickness: 2px; } }
+    .site-header { position: sticky; top: 0; z-index: 40; background: var(--paper); }
+    .bar { display: flex; align-items: center; gap: 14px; min-height: 68px; }
+    .logo { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+    .bar nav { display: none; gap: 30px; margin-inline-start: 30px; } .bar nav a, .lang { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: 15.5px; font-weight: 600; }
+    .tools { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; } .tools .btn { display: none; min-height: 44px; padding: 6px 22px; font-size: 15px; } .tools .link { font-size: 15px; }
+    .lang { border: 0; background: none; padding: 0 6px; min-width: 44px; justify-content: center; cursor: pointer; }
+    .burger { width: 46px; height: 46px; border-radius: var(--r-sm); border: 1px solid var(--soft); background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+    .menu { position: fixed; inset: 0; z-index: 80; background: var(--paper); padding: 11px var(--gut) 32px; display: flex; flex-direction: column; gap: 4px; }
+    .menu-top { display: flex; justify-content: space-between; align-items: center; margin-block-end: 28px; } .menu > a { font-family: var(--disp); font-weight: var(--dw, 400); font-size: 28px; min-height: 64px; display: flex; align-items: center; text-decoration: none; } .menu > .btn { margin-block-start: 22px; } .menu > .link { font-size: 17px; }
+    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; margin-block-start: 22px; }
+    .ask { display: grid; gap: 22px; } .rows a, .rows p { display: grid; gap: 0 20px; padding-block: 14px; border-block-end: 1px solid var(--line); text-decoration: none; } .rows span { color: var(--muted); font-size: 14.5px; } .rows b { font-weight: 700; } .rows a b { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+    .foot { margin-block-start: var(--gap); padding-block: 26px 150px; border-block-start: 1px solid var(--line); } .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; } .foot a { min-height: 44px; display: inline-flex; align-items: center; } .foot small { color: var(--muted); font-size: 14px; }
+    .phonebar { position: fixed; z-index: 50; inset-inline: 0; inset-block-end: 0; padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-block-start: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-drawer), visibility 300ms; }
+    .phonebar.on { transform: none; visibility: visible; } .phonebar .btn { width: 100%; }
+    .bk { color: var(--ink); } .bk-field input, .bk-field textarea { color: var(--ink); }
+    .concept-note { font-family: var(--text); max-width: calc(100vw - 32px); background: var(--note, #1d1a17); backdrop-filter: none; border-radius: var(--r-sm); } .bar-on .concept-note { inset-block-end: 90px; } .concept-note button { width: 32px; height: 32px; }
+    @media (min-width: 900px) { .bar { min-height: 84px; } .bar nav { display: flex; } .tools .btn { display: inline-flex; } .burger, .phonebar { display: none; } .ask { grid-template-columns: 1fr 1.2fr; gap: 80px; } .rows a, .rows p { grid-template-columns: 170px 1fr; } .foot { padding-block-end: 90px; } }
+
+    #main { overflow-x: clip; }
+
+    @media (max-width: 899px) { .concept-note, .bar-on .concept-note { position: static; max-width: none; border-radius: 0; justify-content: center; padding: 2px var(--gut); gap: 8px 14px; } }
+    h1 { font-size: clamp(2.5rem, 4.4vw + 1rem, 5rem); line-height: 1.08; } html[lang="ar"] h1 { font-weight: 600; font-size: clamp(2.5rem, 4.6vw + 1rem, 5rem); line-height: 1.36; } h2 { font-size: clamp(1.8rem, 1.8vw + 1.1rem, 2.9rem); line-height: 1.16; } html[lang="ar"] :is(h2, h3) { font-weight: 500; line-height: 1.45; }
+    .logo { font: 400 26px/1 var(--disp); color: var(--lk); } html[lang="ar"] .logo { font-weight: 600; font-size: 28px; } .bag { min-height: 46px; padding: 6px 14px; border: 1px solid var(--soft); border-radius: var(--r-sm); background: none; color: inherit; cursor: pointer; font-weight: 700; font-size: 15px; white-space: nowrap; }
+    .hero { position: relative; padding-block-start: 14px; overflow: hidden; } .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; } .hero .wrap { display: grid; gap: 0; position: relative; } .hero-copy { position: relative; z-index: 2; } .hero-copy > p { color: #D3C8B5; max-width: 40ch; margin-block-start: 12px; font-size: 18px; }
+    .ember { position: relative; margin: 6px calc(var(--gut) * -1) 0; } .ember img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%); filter: brightness(.86) contrast(1.08); }
+    .ember i { position: absolute; inset: 34% 24% 26%; background: radial-gradient(ellipse at 50% 60%, rgba(255,122,24,.62), rgba(255,90,0,.2) 45%, transparent 70%); mix-blend-mode: screen; }
+    .good .im { background: #0c0b0a; } .good .n { font-size: 19px; } html[lang="ar"] .good .n { font-weight: 500; line-height: 1.6; } .good .p { color: var(--lk); } .good .p small { display: inline; color: var(--muted); font-weight: 400; } .good .btn { color: var(--ink); }
+    .tl { display: grid; gap: 26px; } .tl-draw svg { display: block; width: min(100%, 360px); margin-inline: auto; overflow: visible; } .tl-q { font-weight: 700; margin-block: 22px 10px; } .tl-sum { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; justify-content: space-between; margin-block-start: 26px; padding-block-start: 18px; border-block-start: 1px solid var(--line); } .tl-sum p { font-size: 17px; } .tl-sum b { display: block; font-size: 25px; color: var(--lk); }
+    .in { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 30%; margin-block-start: 22px; } #view .pv img { height: 48dvh; object-position: 50% 55%; } .pv-t .p { color: var(--lk); } .pv .link { justify-self: start; } .pv dd { max-width: 28ch; } #view .x { background: #131211; }
+    .fld { display: grid; gap: 6px; font-size: 15px; font-weight: 600; }
+    @media (max-width: 374px) { .site-header .bag { display: none; } }
+    .tools-row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; margin-block: 18px 22px; } .tabs { display: flex; flex-wrap: wrap; gap: 8px; } .chip { min-height: 46px; padding: 8px 16px; border: 1px solid var(--soft); border-radius: var(--r-sm); background: none; cursor: pointer; font-size: 15px; font-weight: 600; transition: background-color 150ms ease, border-color 150ms ease; } .chip[aria-pressed="true"] { background: var(--act); border-color: var(--act); color: var(--on-act); }
+    .sort { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); } .sort select { min-height: 46px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid var(--soft); border-radius: var(--r-sm); padding: 6px 12px; }
+    .goods { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 12px; } .good { display: flex; flex-direction: column; min-width: 0; } .good .see { padding: 0; border: 0; background: none; cursor: pointer; text-align: start; display: block; width: 100%; } .good .im { display: block; overflow: hidden; background: var(--card); } .good img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: scale 500ms var(--ease-out); } .good .n { display: block; font: 400 20px/1.35 var(--disp); padding-block-start: 10px; } .good small { display: block; color: var(--muted); font-size: 14px; line-height: 1.5; } .good .p { font-weight: 600; font-size: 15px; margin-block: 4px 10px; line-height: 1.5; } .good .btn { margin-block-start: auto; width: 100%; min-height: 46px; padding: 6px 10px; font-size: 15px; }
+    .more { display: flex; justify-content: center; margin-block-start: 28px; } .hint { color: var(--muted); font-size: 14.5px; }
+    @media (hover: hover) and (pointer: fine) { .see:hover img { scale: 1.035; } .place:hover { color: var(--ink); } .chip:hover, .bag:hover { border-color: var(--act); } .btn-ghost:hover { border-color: var(--act); } }
+    dialog { color: var(--ink); background: var(--card); border: 0; padding: 0; margin: 0; max-width: none; max-height: none; } dialog::backdrop { background: var(--scrim); } body:has(dialog[open]) { overflow: hidden; }
+    .x { width: 46px; height: 46px; display: grid; place-items: center; border: 0; background: var(--card); border-radius: var(--r-sm); cursor: pointer; color: inherit; }
+    #view { position: fixed; inset: auto 0 0; width: 100%; max-height: 92dvh; overflow-y: auto; } #view .x { position: absolute; z-index: 2; inset-block-start: 10px; inset-inline-end: 10px; } .pv img { width: 100%; height: 44dvh; object-fit: cover; object-position: 50% 62%; } .pv-t { padding: 20px var(--gut) 28px; display: grid; gap: 12px; } .pv-t h2 { font-size: 30px; } .pv-t .p { font-size: 20px; font-weight: 700; } .pv dl { margin: 0; display: grid; } .pv dl div { display: flex; justify-content: space-between; gap: 20px; padding-block: 8px; border-block-end: 1px solid var(--line); font-size: 15px; } .pv dt { color: var(--muted); } .pv dd { margin: 0; text-align: end; }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--soft); border-radius: var(--r-sm); } .qty button { width: 46px; height: 46px; border: 0; background: none; cursor: pointer; font-size: 20px; } .qty b { min-width: 26px; text-align: center; font-weight: 700; } .pv-add { display: flex; gap: 12px; } .pv-add .btn { flex: 1; }
+    #bag { position: fixed; inset-block: 0; inset-inline: auto 0; width: min(440px, 100%); height: 100dvh; } #bag[open] { display: flex; flex-direction: column; } .bag-h { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-block-end: 1px solid var(--line); } .bag-h h2 { font-size: 26px; } .bag-l { flex: 1; overflow-y: auto; padding-inline: 20px; } .bag-l li { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding-block: 16px; border-block-end: 1px solid var(--line); } .bag-l img { width: 76px; height: 95px; object-fit: cover; } .bag-l h3 { font-size: 19px; line-height: 1.35; } .bag-l p { font-size: 14.5px; color: var(--muted); } .bag-l .r { display: flex; justify-content: space-between; align-items: center; margin-block-start: 8px; } .bag-f { padding: 14px 20px calc(18px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--line); display: grid; gap: 10px; } .bag-f .t { display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; } .none { padding-block: 40px; display: grid; gap: 16px; justify-items: start; }
+    @media (prefers-reduced-motion: no-preference) { #bag[open] { animation: slide 320ms var(--ease-drawer); } #view[open] { animation: rise 320ms var(--ease-drawer); } @keyframes slide { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 40px)); } } html[dir="rtl"] { --dir: -1; } @keyframes rise { from { opacity: 0; transform: translateY(30px); } } }
+    @media (min-width: 900px) {
+      .goods { grid-template-columns: repeat(4, 1fr); gap: 44px 20px; } #view { inset: 0; margin: auto; width: min(940px, calc(100% - 80px)); height: fit-content; } .pv { display: grid; grid-template-columns: 1fr 1.05fr; } .pv img { height: 100%; min-height: 540px; } .pv-t { padding: 56px 40px 40px; align-content: center; }
+    }
+    @media (min-width: 900px) { :root { --gut: 40px; --gap: 136px; } .hero { padding-block-start: 0; } .hero .wrap { grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; min-height: min(700px, 80vh); } .hero-copy > p { font-size: 20px; margin-block-start: 20px; } .ember { margin: 0; } .ember img { aspect-ratio: 1; } .goods { gap: 40px 22px; } .tl { grid-template-columns: 1fr 1.25fr; gap: 72px; align-items: center; } #view .pv img { height: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="concept-note" data-concept-banner role="note"><span data-i18n="concept.note">نموذج تجريبي للمراجعة · ليس الموقع الرسمي</span><a href="https://od-hub225.github.io/click/" target="_blank" rel="noopener" data-i18n="concept.by">تصميم CLICK</a><button type="button" data-concept-dismiss data-i18n-attr="aria-label:concept.dismiss" aria-label="إخفاء">✕</button></div>
+  <a class="visually-hidden" href="#main" data-i18n="a11y.skip">الانتقال إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="#main"><span data-i18n="logo"></span></a>
+      <nav data-i18n-attr="aria-label:a11y.nav" aria-label="أقسام الصفحة"><a href="#shop" data-i18n="nav.shop"></a><a href="#tola" data-i18n="nav.tola"></a><a href="#visit" data-i18n="nav.visit"></a></nav>
+      <div class="tools">
+        <button type="button" class="link" data-mybk hidden data-i18n="mine.open"></button>
+        <button type="button" class="lang" data-lang-toggle>English</button>
+        <button type="button" class="bag" data-bag></button>
+        <button type="button" class="burger" data-menu-open aria-controls="menu" aria-expanded="false" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة" hidden>
+    <div class="menu-top"><a class="logo" href="#main"><span data-i18n="logo"></span></a><button type="button" class="burger" data-menu-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a href="#shop" data-i18n="nav.shop"></a><a href="#tola" data-i18n="nav.tola"></a><a href="#visit" data-i18n="nav.visit"></a>
+    <button type="button" class="btn btn-primary" data-bag></button>
+  </div>
+  <main id="main">
+<section class="hero" id="hero"><canvas id="smoke" aria-hidden="true"></canvas><div class="wrap">
+      <div class="hero-copy"><h1 data-i18n="hero.h"></h1><p data-i18n="hero.p"></p><div class="cta"><a class="btn btn-primary" href="#shop" data-i18n="hero.go"></a><a class="link" href="#visit" data-i18n="hero.at"></a></div></div>
+      <figure class="ember" id="ember"><img src="assets/img/hero.jpg" width="900" height="1184" fetchpriority="high" alt="" data-i18n-attr="alt:hero.alt"><i aria-hidden="true"></i></figure>
+    </div></section>
+    <section class="sec" id="shop"><div class="wrap">
+      <h2 data-i18n="shop.h"></h2><p class="lead" data-i18n="shop.p"></p>
+      <div class="tools-row"><div class="tabs" id="tabs" role="group" data-i18n-attr="aria-label:shop.filter" aria-label="التصنيف"></div><label class="sort"><span data-i18n="shop.sort"></span><select id="sort"></select></label></div>
+      <div class="goods" id="goods"></div>
+      <div class="more"><button type="button" class="btn btn-ghost" id="more"></button></div>
+    </div></section>
+    <section class="sec" id="tola"><div class="wrap tl">
+      <div class="tl-draw" id="flask"></div>
+      <div class="tl-t"><h2 data-i18n="tl.h"></h2><p class="lead" data-i18n="tl.p"></p>
+        <p class="tl-q" id="tlq1" data-i18n="tl.q1"></p><div class="tabs" id="oils" role="group" aria-labelledby="tlq1"></div>
+        <p class="tl-q" id="tlq2" data-i18n="tl.q2"></p><div class="tabs" id="quarters" role="group" aria-labelledby="tlq2"></div>
+        <div class="tl-sum"><p id="tlsum" aria-live="polite"></p><button type="button" class="btn btn-primary" id="tladd" data-i18n="add"></button></div></div>
+    </div></section>
+    <section class="sec" id="visit"><div class="wrap ask">
+      <div><h2 data-i18n="find.h"></h2><p class="lead" data-i18n="find.p"></p><img class="in" src="assets/img/sign.jpg" width="800" height="1065" loading="lazy" alt="" data-i18n-attr="alt:find.alt"></div>
+      <div class="rows">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Cambodi%20Oud%20Perfumes%20Birkat%20Al%20Mouz" target="_blank" rel="noopener"><span data-i18n="find.at"></span><b data-i18n="find.addr"></b></a>
+        <p><span data-i18n="find.hr"></span><b data-i18n="find.hrv"></b></p><p><span data-i18n="find.try"></span><b data-i18n="find.tryv"></b></p><p><span data-i18n="find.dl"></span><b data-i18n="find.dlv"></b></p>
+        <a href="tel:+96890155580"><span data-i18n="find.tel"></span><b><bdi dir="ltr">9015 5580</bdi></b></a><a href="https://wa.me/96890155580" data-wa="wa.msg" target="_blank" rel="noopener"><span data-i18n="find.wa"></span><b><bdi dir="ltr">9015 5580</bdi></b></a>
+        <p><span data-i18n="find.rt"></span><b data-i18n="find.rtv"></b></p>
+      </div>
+    </div></section>
+    <dialog id="view" data-i18n-attr="aria-label:view.t" aria-label="المنتج"></dialog>
+    <dialog id="bag" data-i18n-attr="aria-label:bag.t" aria-label="الحقيبة"></dialog>
+  </main>
+  <footer class="foot"><div class="wrap"><a href="https://www.instagram.com/cambodi.968/" target="_blank" rel="noopener" lang="en">Instagram</a><small>© <span data-year></span> <span lang="en">CLICK Digital Agency</span> · <span data-i18n="foot.rights"></span></small></div></footer>
+  <div class="phonebar" data-phonebar><button type="button" class="btn btn-primary" data-bag id="barbtn"></button></div>
+
+
+  <div class="bk" id="booking" data-booking hidden>
+    <div class="bk-scrim" data-bk-close></div>
+    <div class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+      <div class="bk-head"><h2 id="bk-title" data-i18n="bk.title"></h2><button type="button" class="bk-x" data-bk-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <ol class="bk-steps" data-i18n-attr="aria-label:bk.steps" aria-label="الخطوات"></ol>
+      <div class="bk-body"></div>
+      <p class="bk-err" id="bk-err" role="alert"></p>
+      <div class="bk-foot">
+        <button type="button" class="btn btn-ghost" data-bk-back data-i18n="bk.back"></button>
+        <button type="button" class="btn btn-primary" data-bk-next data-i18n="bk.next"></button>
+        <button type="button" class="btn btn-primary" data-bk-final data-i18n="bk.send" hidden></button>
+        <button type="button" class="btn btn-primary" data-bk-close data-bk-done data-i18n="bk.finish" hidden></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const LG = () => (document.documentElement.lang === 'en' ? 'en' : 'ar');
+    const T = (k) => I18N[LG()][k];
+    const both = (ar, en) => (LG() === 'ar' ? ar : en);
+    /* Arabic counted nouns: 1, 2, 3 to 10 (plural), 11 to 99 (accusative singular), whole hundreds (genitive singular) */
+    const count = (n, one, two, few, many, hundred) => { const r = n % 100; return n === 1 ? one : n === 2 ? two : n.toLocaleString('en-US') + ' ' + (r === 0 ? hundred : r <= 2 ? hundred : r <= 10 ? few : many); };
+    /* Words shared by every page state; each site adds its own below */
+    const WORDS = {
+      ar: { 'a11y.skip': 'الانتقال إلى المحتوى', 'a11y.nav': 'أقسام الصفحة', 'a11y.menu': 'القائمة', 'concept.note': 'نموذج تجريبي للمراجعة · ليس الموقع الرسمي', 'concept.by': 'تصميم CLICK', 'concept.dismiss': 'إخفاء', 'foot.rights': 'جميع الحقوق محفوظة',
+        'bk.today': 'اليوم', 'bk.tomorrow': 'غدًا', 'bk.prevM': 'الشهر السابق', 'bk.nextM': 'الشهر التالي', 'bk.qname': 'الاسم', 'bk.edit': 'تعديل', 'bk.next': 'التالي', 'bk.back': 'السابق', 'bk.close': 'إغلاق', 'bk.finish': 'تم', 'bk.cal': 'إضافة إلى التقويم' },
+      en: { 'a11y.skip': 'Skip to content', 'a11y.nav': 'Page sections', 'a11y.menu': 'Menu', 'concept.note': 'Concept preview · not the official site', 'concept.by': 'Designed by CLICK', 'concept.dismiss': 'Dismiss', 'foot.rights': 'All rights reserved',
+        'bk.today': 'Today', 'bk.tomorrow': 'Tomorrow', 'bk.prevM': 'Previous month', 'bk.nextM': 'Next month', 'bk.qname': 'Name', 'bk.edit': 'Change', 'bk.next': 'Next', 'bk.back': 'Back', 'bk.close': 'Close', 'bk.finish': 'Done', 'bk.cal': 'Add to calendar' }
+    };
+    const WHATSAPP = '96890155580';
+    const I18N = {
+      ar: Object.assign({}, WORDS.ar, {
+        'meta.title': 'كمبودي للعود والعطور | بركة الموز، نزوى', 'meta.description': 'أدهان عود وأخشاب عود وعطور ومسك من كمبودي في بركة الموز. اختر ما يناسبك بالأسعار، مع توصيل مجاني داخل سلطنة عُمان.', 'logo': 'كمبودي',
+        'nav.shop': 'المتجر', 'nav.tola': 'الدهن بالتولة', 'nav.visit': 'المحل', 'mine.open': 'طلباتي',
+        'hero.h': 'عود كمبودي، من بركة الموز', 'hero.p': 'أدهان عود وأخشاب ينتقيها المحل بنفسه، وعطور مختارة، تصل إلى باب بيتك في أي ولاية من عُمان مجانًا.', 'hero.go': 'تصفّح المتجر', 'hero.at': 'زيارة المحل', 'hero.alt': 'قطع عود تحترق على الجمر في مبخرة',
+        'shop.h': 'المتجر', 'shop.p': 'الأسعار بالريال العُماني كما نشرها المحل على إنستغرام، ويؤكد المحل السعر والتوفر عند الطلب.', 'shop.filter': 'التصنيف', 'shop.sort': 'الترتيب', 'sort.0': 'المقترح', 'sort.1': 'السعر: من الأقل', 'sort.2': 'السعر: من الأعلى',
+        'f.all': 'الكل', 'f.o': 'أدهان العود', 'f.w': 'أخشاب العود', 'f.p': 'العطور', 'f.m': 'مسك وأدهان عطرية', 'f.g': 'هدايا وبخور', 'add': 'أضف إلى الحقيبة', 'see': 'اختر النوع',
+        'view.t': 'المنتج', 'view.type': 'النوع', 'view.unit': 'السعر لكل', 'view.pick': 'اختر النوع', 'view.ig': 'المنتج على إنستغرام', 'less': 'تقليل الكمية', 'plus': 'زيادة الكمية',
+        'bag.t': 'الحقيبة', 'bag.none': 'حقيبتك فارغة.', 'bag.go': 'تصفّح المتجر', 'bag.total': 'المجموع', 'bag.out': 'إتمام الطلب', 'bag.rm': 'حذف', 'bag.ship': 'التوصيل مجاني داخل سلطنة عُمان. للشحن إلى الخارج يؤكد المحل الأجرة.',
+        'tl.h': 'كم تحتاج من الدهن؟', 'tl.p': 'يُباع الدهن بربع التولة، وهو نحو ثلاثة غرامات. اختر الدهن والمقدار، وشاهد القارورة تمتلئ.', 'tl.q1': 'الدهن', 'tl.q2': 'المقدار', 'tl.d': 'قارورة تمتلئ بالدهن بحسب المقدار المختار', 'tl.g': 'نحو',
+        'find.h': 'محل كمبودي في بركة الموز', 'find.p': 'مقابل جامعة نزوى، في السوق الجديد، محل رقم 19.', 'find.alt': 'واجهة محل كمبودي في بركة الموز', 'find.at': 'الموقع', 'find.addr': 'كمبودي للعود على خرائط Google', 'find.hr': 'ساعات العمل', 'find.hrv': 'كل أيام الأسبوع من 8 صباحًا إلى 11 مساءً', 'find.try': 'التجربة', 'find.tryv': 'جرّب الأدهان والعطور في المحل قبل الشراء', 'find.dl': 'التوصيل', 'find.dlv': 'مجاني إلى المنازل داخل السلطنة، والشحن متاح إلى الخارج', 'find.tel': 'الهاتف', 'find.wa': 'سؤال عبر واتساب', 'find.rt': 'تقييم Google', 'find.rtv': '4.6 من 5 بناءً على 14 تقييمًا', 'wa.msg': 'السلام عليكم، لديّ سؤال عن أحد منتجات كمبودي.',
+        'bk.title': 'إتمام الطلب', 'bk.steps': 'خطوات الطلب', 'bk.s1': 'الاستلام', 'bk.s2': 'الموعد', 'bk.s3': 'بياناتك', 'bk.q1': 'كيف تود استلام طلبك؟', 'bk.addr': 'الولاية والمنطقة وأقرب معلم', 'bk.addrPh': 'مثلًا: نزوى، فرق، قرب المسجد', 'bk.city': 'الدولة والمدينة والعنوان', 'bk.cityPh': 'مثلًا: الدوحة، السد، شارع 830', 'bk.qday': 'في أي يوم تود استلام طلبك؟', 'bk.qcall': 'متى يناسبك أن يتصل بك المحل لتأكيد التوصيل؟', 'bk.qtime': 'في أي ساعة؟', 'bk.phone': 'رقم الهاتف، مع رمز الدولة من خارج عُمان', 'bk.note': 'ملاحظة على الطلب (اختياري)', 'bk.notePh': 'مثلًا: أريد تغليف الطلب هدية',
+        'bk.summary': 'ملخص الطلب', 'bk.send': 'تأكيد الطلب', 'bk.demo': 'هذا نموذج تجريبي: يُحفظ الطلب على جهازك فقط، ولا يصل إلى المحل قبل إطلاق الموقع رسميًا. لا يُطلب منك أي دفع هنا.', 'bk.sample': 'المواعيد ضمن ساعات عمل المحل، ويؤكد المحل موعد التوصيل.',
+        'bk.err1': 'اختر طريقة الاستلام.', 'bk.errA': 'اكتب العنوان.', 'bk.errDay': 'اختر اليوم والساعة.', 'bk.errTime': 'اختر الساعة.', 'bk.errName': 'اكتب اسمك.', 'bk.errPhone': 'اكتب رقم هاتف صحيحًا.',
+        'bk.doneT': 'حُفظ طلبك', 'bk.mineT': 'طلباتك من كمبودي', 'bk.keep': 'الإبقاء على الطلب', 'bk.ref': 'رقم الطلب', 'bk.change': 'تغيير الموعد', 'bk.cancel': 'إلغاء الطلب', 'bk.sure': 'اضغط مرة أخرى لتأكيد الإلغاء', 'bk.gone': 'أُلغي الطلب'
+      }),
+      en: Object.assign({}, WORDS.en, {
+        'meta.title': 'Cambodi Oud & Perfumes | Birkat Al Mouz, Nizwa', 'meta.description': 'Oud oils, oud wood, perfumes and musk from Cambodi in Birkat Al Mouz, with prices and free delivery across Oman.', 'logo': 'Cambodi',
+        'nav.shop': 'Shop', 'nav.tola': 'Oil by the tola', 'nav.visit': 'The shop', 'mine.open': 'My orders',
+        'hero.h': 'Cambodi oud, from Birkat Al Mouz', 'hero.p': 'Oud oils and wood chosen by the shop itself, and selected perfumes, delivered free to any part of Oman.', 'hero.go': 'Browse the shop', 'hero.at': 'Visit the shop', 'hero.alt': 'Oud wood burning on hot coals in an incense burner',
+        'shop.h': 'Shop', 'shop.p': 'Prices in Omani rials, as the shop posted them on Instagram. The shop confirms price and stock when you order.', 'shop.filter': 'Category', 'shop.sort': 'Sort by', 'sort.0': 'Suggested', 'sort.1': 'Price: low to high', 'sort.2': 'Price: high to low',
+        'f.all': 'All', 'f.o': 'Oud oils', 'f.w': 'Oud wood', 'f.p': 'Perfumes', 'f.m': 'Musk and scented oils', 'f.g': 'Gifts and incense', 'add': 'Add to bag', 'see': 'Choose',
+        'view.t': 'Product', 'view.type': 'Type', 'view.unit': 'Price per', 'view.pick': 'Choose a type', 'view.ig': 'This product on Instagram', 'less': 'One fewer', 'plus': 'One more',
+        'bag.t': 'Bag', 'bag.none': 'Your bag is empty.', 'bag.go': 'Browse the shop', 'bag.total': 'Total', 'bag.out': 'Checkout', 'bag.rm': 'Remove', 'bag.ship': 'Delivery is free within Oman. For shipping abroad, the shop confirms the cost.',
+        'tl.h': 'How much oil do you need?', 'tl.p': 'Oil is sold by the quarter tola, about three grams. Pick an oil and an amount and watch the bottle fill.', 'tl.q1': 'Oil', 'tl.q2': 'Amount', 'tl.d': 'A bottle that fills with oil to the chosen amount', 'tl.g': 'about',
+        'find.h': 'The Cambodi shop in Birkat Al Mouz', 'find.p': 'Opposite the University of Nizwa, in the new souq, shop 19.', 'find.alt': 'The Cambodi shop front in Birkat Al Mouz', 'find.at': 'Location', 'find.addr': 'Cambodi Oud on Google Maps', 'find.hr': 'Hours', 'find.hrv': 'Every day, 8 am to 11 pm', 'find.try': 'Try first', 'find.tryv': 'Oils and perfumes can be tried at the shop', 'find.dl': 'Delivery', 'find.dlv': 'Free to homes in Oman, with shipping abroad', 'find.tel': 'Phone', 'find.wa': 'Ask on WhatsApp', 'find.rt': 'Google rating', 'find.rtv': '4.6 out of 5, from 14 reviews', 'wa.msg': 'Hello, I have a question about a Cambodi product.',
+        'bk.title': 'Checkout', 'bk.steps': 'Order steps', 'bk.s1': 'Delivery', 'bk.s2': 'Time', 'bk.s3': 'Details', 'bk.q1': 'How would you like to get your order?', 'bk.addr': 'Town, area and nearest landmark', 'bk.addrPh': 'For example: Nizwa, Farq, near the mosque', 'bk.city': 'Country, city and address', 'bk.cityPh': 'For example: Doha, Al Sadd, street 830', 'bk.qday': 'Which day will you pick it up?', 'bk.qcall': 'When should the shop call to confirm delivery?', 'bk.qtime': 'What time?', 'bk.phone': 'Phone number, with country code if outside Oman', 'bk.note': 'Note on the order (optional)', 'bk.notePh': 'For example: please gift-wrap it',
+        'bk.summary': 'Order summary', 'bk.send': 'Confirm order', 'bk.demo': 'This is a concept: the order is saved on your device only and does not reach the shop until the site goes live. No payment is taken here.', 'bk.sample': 'Times are within the shop’s hours. The shop confirms when it will deliver.',
+        'bk.err1': 'Choose how to get your order.', 'bk.errA': 'Enter the address.', 'bk.errDay': 'Choose a day and a time.', 'bk.errTime': 'Choose a time.', 'bk.errName': 'Enter your name.', 'bk.errPhone': 'Enter a valid phone number.',
+        'bk.doneT': 'Your order is saved', 'bk.mineT': 'Your Cambodi orders', 'bk.keep': 'Keep it', 'bk.ref': 'Order number', 'bk.change': 'Change the time', 'bk.cancel': 'Cancel order', 'bk.sure': 'Tap again to cancel', 'bk.gone': 'Order cancelled'
+      })
+    };
+    /* Shared motion helpers. With "reduce motion" on, everything simply stays in place. */
+const MV = (() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = [];
+  const check = () => { for (let i = wait.length - 1; i >= 0; i--) { const [el, fn, part] = wait[i]; if (!el.isConnected) { wait.splice(i, 1); continue; } const r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight * part && r.bottom > -4000) { wait.splice(i, 1); fn(el); } } };
+  let due = false; const soon = () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; check(); }); } };
+  addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); addEventListener('load', soon);
+  /* runs fn once, when the element comes into view */
+  const seen = (el, fn, part) => { if (el) { wait.push([el, fn, part || .9]); soon(); } };
+  /* runs a drawing loop only while its element is on screen */
+  const loop = (el, fn) => { let on = false, id = 0; const step = (t) => { fn(t); id = on ? requestAnimationFrame(step) : 0; }; const set = (v) => { on = v && !document.hidden; if (on && !id) id = requestAnimationFrame(step); }; let vis = false; new IntersectionObserver((e) => { vis = e[e.length - 1].isIntersecting; set(vis); }).observe(el); document.addEventListener('visibilitychange', () => set(vis)); };
+  const watch = (el, fn) => { if (el) new MutationObserver(fn).observe(el, { childList: true }); };
+  /* the digits of a price roll into place; letters are left alone so Arabic keeps its joins */
+  const roll = (el) => {
+    if (calm || !el || el.querySelector('.mv-num')) return; const keep = el.innerHTML, tw = document.createTreeWalker(el, 4), list = []; while (tw.nextNode()) list.push(tw.currentNode);
+    list.forEach((n) => { if (!/\d/.test(n.data)) return; const f = document.createDocumentFragment(); n.data.split(/(\d[\d.,:]*)/).forEach((p) => { if (!/^\d/.test(p)) { f.append(p); return; } const s = document.createElement('span'); s.className = 'mv-num'; [...p].forEach((c) => { const i = document.createElement('i'); i.textContent = c; s.append(i); }); f.append(s); }); n.replaceWith(f); });
+    const d = el.querySelectorAll('.mv-num i'); d.forEach((i, k) => i.animate([{ transform: 'translateY(.75em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: k * 55, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
+    setTimeout(() => { if (el.isConnected && el.querySelector('.mv-num')) el.innerHTML = keep; }, 500 + d.length * 55);
+  };
+  const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 40 && r.top < innerHeight - 40; };
+  /* a small piece travels from what was tapped to where it is added up: the summary, or the button at the bottom of a phone */
+  const fly = (from, slip, html, size) => {
+    if (calm || !from) return; const bar = document.getElementById('barbtn'), to = inView(slip) ? slip : bar && inView(bar) ? bar : null; if (!to) return;
+    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), n = document.createElement('div'); n.className = 'mv-fly'; n.setAttribute('aria-hidden', 'true'); n.style.width = n.style.height = size + 'px'; n.innerHTML = html; document.body.append(n);
+    const x0 = a.left + a.width / 2 - size / 2, y0 = a.top + a.height / 2 - size / 2, x1 = b.left + b.width / 2 - size / 2, y1 = to === bar ? b.top + 6 : Math.min(b.bottom, innerHeight) - size - 10, up = Math.min(y0, y1) - 70;
+    n.animate([{ transform: `translate(${x0}px,${y0}px) scale(.6)`, opacity: 1 }, { transform: `translate(${(x0 + x1) / 2}px,${up}px) scale(1.25) rotate(140deg)`, opacity: 1, offset: .5, easing: 'ease-in' }, { transform: `translate(${x1}px,${y1}px) scale(.7) rotate(300deg)`, opacity: .9 }], { duration: 720, easing: 'ease-out' }).onfinish = () => { n.remove(); if (to === bar) bar.animate([{ scale: 1 }, { scale: 1.045 }, { scale: 1 }], { duration: 320 }); };
+  };
+  return { calm, seen, loop, watch, roll, fly, inView, rtl: () => document.documentElement.dir === 'rtl', el: (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; } };
+})();
+    const qar = (n) => (LG() === 'ar' ? count(n, 'ريال واحد', 'ريالان', 'ريالات', 'ريالًا', 'ريال') : 'OMR ' + n.toLocaleString('en-US'));
+    const UNIT = { q: ['ربع تولة', 'quarter tola'], t: ['تولة', 'tola'], 100: ['100 مل', '100 ml'], 75: ['75 مل', '75 ml'], 50: ['50 مل', '50 ml'], 10: ['10 مل', '10 ml'] };
+    /* id, kind, price in OMR, Arabic, English, Instagram post, { u: what the price buys, t: description, o: options } */
+    const GOODS = [
+      ['brsh', 'o', 20, 'دهن عود براشين الغابات', 'Barashin forest oud oil', 'DSfLw9ejceK', { u: 'q', t: { ar: 'مطبوخ على الحطب ومعتّق، خطه خشبي بخوري.', en: 'Cooked over wood fire and aged. Woody, with an incense character.' } }],
+      ['asal', 'o', 15, 'دهن عود تراد العسلي', 'Trad honey oud oil', 'CzEaVCAqFJA', { u: 'q', t: { ar: 'رائحة خشبية حلوة، مخزّن في قربة من الجلد، ومن أكثر الأدهان طلبًا في المحل.', en: 'Woody and sweet, stored in a leather flask. One of the shop’s most requested oils.' } }],
+      ['mali', 'o', 25, 'أدهان عود من إندونيسيا', 'Oud oils from Indonesia', 'DQ_PvKwDbeh', { u: 'q', t: { ar: 'أدهان معتّقة من غابات إندونيسيا. التجربة متاحة في المحل.', en: 'Aged oils from the forests of Indonesia. You can try them at the shop.' }, o: [['مالينو، معتّق 8 سنوات', 'Malinau, aged 8 years', 35], ['مالينو، معتّق 4 سنوات', 'Malinau, aged 4 years', 25], ['ماروكي، معتّق 10 سنوات', 'Merauke, aged 10 years', 25], ['تاركان، معتّق 5 سنوات', 'Tarakan, aged 5 years', 25]] }],
+      ['oldc', 'o', 28, 'دهن عود كمبودي قديم', 'Old Cambodian oud oil', 'C3Ipd4zqdEP', { u: 'q', t: { ar: 'رائحة خشبية حلوة تناسب جميع الأذواق والأوقات.', en: 'Woody and sweet, for all tastes and times.' } }],
+      ['naga', 'o', 35, 'دهن عود هندي من نجلاند', 'Nagaland Indian oud oil', 'C1NUPKkKrvM', { u: 'q', t: { ar: 'مطبوخ على الحطب، يبدأ ناعمًا ثم يتحول إلى رائحة بخورية حادة.', en: 'Cooked over wood fire. Opens soft, then turns to a sharp incense note.' } }],
+      ['kala', 'o', 35, 'دهن عود كلاكاسي', 'Kalakasi oud oil', 'DCW7pdtqr_G', { u: 'q' }],
+      ['thai', 'o', 15, 'دهن عود تراد تايلندي', 'Thai Trad oud oil', 'C3eyEPVKm-Y', { u: 'q', t: { ar: 'طُبخ في آسام بالطريقة التقليدية، ويبدأ هنديًا ثم يصبح تايلنديًا حلوًا.', en: 'Cooked in Assam the traditional way. Starts Indian, settles into a sweet Thai note.' } }],
+      ['clas', 'o', 25, 'دهن عود بخط قديم', 'Classic old-style oud oil', 'DSfLXWIjRfX', { u: 'q', t: { ar: 'رائحة كلاسيكية فواحة لمن يحب الروائح القديمة.', en: 'A strong classic scent for lovers of older styles.' } }],
+      ['sayu', 'o', 10, 'دهن عود سيوفي هندي', 'Indian Sayufi oud oil', 'C_xHTAtKksY', { u: 'q', t: { ar: 'فوحان واضح وثبات جيد.', en: 'Projects well and lasts.' } }],
+      ['dilu', 'o', 6, 'دهن عود كمبودي مخفف', 'Diluted Cambodian oud oil', 'C2MN3f-KOQ2', { u: 'q', t: { ar: 'ويتوفر الهندي والبورمي من الأدهان المخففة بالسعر نفسه.', en: 'Diluted Indian and Burmese oils are available at the same price.' } }],
+      ['wtsh', 'w', 20, 'عود تشار هندي تريبل سوبر', 'Indian Tshar oud, triple super', 'DSZfXUEjWFH', { u: 't', t: { ar: 'عود هادئ برائحة ترابية زعفرانية خفيفة.', en: 'A calm oud with a light earthy, saffron note.' } }],
+      ['wmor', 'w', 18, 'عود كمبودي موري تريبل سوبر', 'Cambodian Mori oud, triple super', 'DSZdTJhjQlL', { u: 't', t: { ar: 'النكهة الكمبودية القديمة في قطع مفروزة.', en: 'The old Cambodian scent, in sorted pieces.' } }],
+      ['wkin', 'w', 15, 'عود كينام تريبل سوبر', 'Kinam oud, triple super', 'DSZcxiFjakD', { u: 't', t: { ar: 'قطع مفروزة ونظيفة، غنية بالدهن ويطول احتراقها.', en: 'Clean sorted pieces, rich in oil and slow to burn.' } }],
+      ['wqar', 'w', 15, 'عود القرميد الهندي', 'Indian Qarmeed oud', 'DP6lrKsAmKK', { u: 't', t: { ar: 'نفحات ترابية زعفرانية وكثافة دهنية.', en: 'Earthy, saffron notes and plenty of oil.' } }],
+      ['wvie', 'w', 8, 'عود فيتنامي', 'Vietnamese oud', 'C3KOd2FKrJ9', { u: 't', t: { ar: 'خشب رقيق نظيف، دخانه كثيف ويناسب الملابس والغرف.', en: 'Thin clean wood with dense smoke, good for clothes and rooms.' }, o: [['تولة', 'One tola', 8], ['3 تولات', 'Three tolas', 20]] }],
+      ['wtar', 'w', 15, 'عود تراد', 'Trad oud wood', 'C08p9FCKfC_', { u: 't', t: { ar: 'قطع نظيفة من درجتي دبل سوبر وتريبل سوبر.', en: 'Clean pieces, double and triple super grade.' }, o: [['تولة', 'One tola', 15], ['تولتان', 'Two tolas', 25]] }],
+      ['wnag', 'w', 25, 'عود نجلاند الملكي', 'Royal Nagaland oud', 'C63DgWSq4G6', { u: 't', t: { ar: 'رائحة حادة قليلًا وواسعة الانتشار، للمناسبات الرسمية.', en: 'Slightly sharp and far-reaching, for formal occasions.' } }],
+      ['wtre', 'w', 25, 'عود ترينجانو الماليزي', 'Malaysian Terengganu oud', 'C9S_jteKAhE', { u: 't', t: { ar: 'نوع نادر مخزّن منذ عام 2016، والكمية محدودة.', en: 'A rare type, stored since 2016. Limited stock.' } }],
+      ['whnd', 'w', 13, 'عود هندي موري', 'Indian Mori oud', 'CyoH3C6qATj', { u: 't', t: { ar: 'للاستخدام اليومي والمناسبات.', en: 'For every day and for occasions.' } }],
+      ['sada', 'p', 34, 'عطر السادة', 'Al Sada perfume', 'DYH8KZcMlEn', { u: '100', t: { ar: 'مزيج من العود التايلندي والورد والأخشاب والهيل. الكمية محدودة.', en: 'Thai oud, rose, woods and cardamom. Limited stock.' } }],
+      ['fakhr', 'p', 25, 'عطر الفخر', 'Al Fakhr perfume', 'C4U7wIwKfSk', { u: '75', t: { ar: 'يفتتح بالماندرين والزعفران والبرغموت، ثم اللبان والورد البلغاري، ويستقر على العنبر والصندل والجلد.', en: 'Mandarin, saffron and bergamot, then frankincense and Bulgarian rose, over amber, sandalwood and leather.' } }],
+      ['tobac', 'p', 19, 'عطر التبغ الأحمر', 'Red Tobacco perfume', 'C3Io1ieKYF5', { u: '50', t: { ar: 'التبغ الأحمر مع لمسة من العود.', en: 'Red tobacco with a touch of oud.' } }],
+      ['mahr', 'p', 17, 'عطر مهراني', 'Maharani perfume', 'C3Ipuk4q89X', { u: '50', t: { ar: 'إكليل الجبل والباتشولي والورد والبهارات.', en: 'Rosemary, patchouli, rose and spice.' } }],
+      ['p968', 'p', 17, 'عطر 968', '968 perfume', 'DVn8w_cDM8A', { u: '100', t: { ar: 'زعفران وفانيلا وباودر وأناناس وجوز الهند، للجنسين.', en: 'Saffron, vanilla, powder, pineapple and coconut, for men and women.' } }],
+      ['khan', 'p', 4, 'عطر خنينة العود', 'Khaninat Al Oud perfume', 'C3GCUahqUa8', { u: '10', t: { ar: 'مزيج من العود الترابي والعود الهندي.', en: 'Earthy oud blended with Indian oud.' } }],
+      ['wmsk', 'm', 12, 'مسك أبيض', 'White musk', 'C2MOJrYqvlc', { u: 't', t: { ar: 'مسك الطهارة، بجودة عالية.', en: 'A high-quality white musk, known as musk al-tahara.' } }],
+      ['kmsk', 'm', 12, 'مسك كشميري', 'Kashmiri musk', 'Cz0shL0MDro', { u: 't' }],
+      ['khas', 'm', 10, 'دهن روح الخس الملكي', 'Royal Ruh Khus oil', 'Czy0R1OK8qj', { u: 'q', t: { ar: 'من الأدهان الشتوية المعروفة.', en: 'A well-known oil for winter.' } }],
+      ['ambr', 'm', 5, 'دهن عنبر دور دبل سويتي', 'Amber Dor, double sweet', 'CzEY1aGq_5B', { u: 'q', t: { ar: 'رائحة قديمة معروفة بتركيبة محسّنة، هادئة وثابتة.', en: 'A well-known old scent, refined. Calm and lasting.' } }],
+      ['sham', 'm', 6, 'شمامة العنبر', 'Shamamat Al Anbar', 'DdVp-M_t4uo', { u: 'q', t: { ar: 'إصدار قديم من عطار محمد داوود (شاهين).', en: 'An older release by Attar Mohammed Dawood (Shaheen).' } }],
+      ['bery', 'm', 5, 'دهن التوت البري', 'Wild berry oil', 'C9XmB4LKMsl', { u: 'q', t: { ar: 'فوحانه قوي ويناسب الصيف.', en: 'Projects strongly, good for summer.' }, o: [['ربع تولة', 'Quarter tola', 5], ['تولة', 'One tola', 15]] }],
+      ['bag9', 'g', 30, 'حقيبة من تسعة أدهان', 'Nine-oil travel case', 'C3MzcXfMAw7', { t: { ar: 'تسعة أنواع من أدهان العود والأدهان العطرية في حقيبة يسهل حملها إلى أي مكان.', en: 'Nine oud and perfume oils in a case that is easy to take anywhere.' } }],
+      ['box', 'g', 12, 'صندوق العطر واللوشن', 'Perfume and lotion box', 'CzyzhXgqWXe', { t: { ar: 'عطر ولوشن بالرائحة نفسها، ومعهما عطر فردوس ومسك كشميري.', en: 'A perfume and a lotion in the same scent, with Firdous perfume and Kashmiri musk.' }, o: [['شميم', 'Shamim', 12], ['سوفتي', 'Softy', 12]] }],
+      ['haga', 'g', 7, 'بخور هاغا الفيتنامي', 'Haga incense from Vietnam', 'C3IpHKDqgE9', { t: { ar: 'وزنه 40 غرامًا، ومعه قاعدة كريستال.', en: '40 grams, with a crystal stand.' } }]
+    ].map(([id, k, p, ar, en, ig, x]) => Object.assign({ id, k, p, n: { ar, en }, ig }, x));
+    const good = (id) => GOODS.find((g) => g.id === id), nameOf = (g) => g.n[LG()], worn = () => false, shot = (id) => id;
+    const KIND = { o: ['دهن عود', 'Oud oil'], w: ['خشب عود', 'Oud wood'], p: ['عطر', 'Perfume'], m: ['مسك أو دهن عطري', 'Musk or scented oil'], g: ['هدية أو بخور', 'Gift or incense'] };
+    /* A bag line is [product id, option index, 0, quantity] */
+    const each = (l) => { const g = good(l[0]); return g.o ? g.o[l[1]][2] : g.p; };
+    const detail = (l) => { const g = good(l[0]); return g.o ? both(g.o[l[1]][0], g.o[l[1]][1]) + (g.id === 'mali' ? both('، ربع تولة', ', quarter tola') : '') : g.u ? both(...UNIT[g.u]) : ''; };
+    const fits = (l) => { const g = Array.isArray(l) && good(l[0]); return g && l[3] > 0 && (g.o ? !!g.o[l[1]] : l[1] === 0); };
+    const sumOf = (b) => b.reduce((t, l) => t + each(l) * l[3], 0), pieces = (b) => b.reduce((t, l) => t + l[3], 0);
+    let BAG = []; try { BAG = (JSON.parse(localStorage.getItem('cambodi-bag')) || []).filter(fits); } catch (e) {}
+    const setBag = (b) => { BAG = b.filter((l) => l[3] > 0); try { localStorage.setItem('cambodi-bag', JSON.stringify(BAG)); } catch (e) {} document.dispatchEvent(new Event('bag')); };
+    const addTo = (id, s, c, n) => { const b = BAG.map((l) => l.slice()), l = b.find((x) => x[0] === id && x[1] === s && x[2] === c); l ? (l[3] = Math.min(20, l[3] + n)) : b.push([id, s, c, n]); setBag(b); };
+
+    (function () {
+      const $ = (id) => document.getElementById(id), view = $('view'), bag = $('bag'), X = '<button type="button" class="x" data-x aria-label="';
+      const ICON = '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      const buy = (g) => (g.o ? '<button type="button" class="btn btn-ghost" data-see="' + g.id + '" aria-label="' + esc(T('see') + ': ' + nameOf(g)) + '">' + T('see') + '</button>' : '<button type="button" class="btn btn-ghost" data-add="' + g.id + '" aria-label="' + esc(T('add') + ': ' + nameOf(g)) + '">' + T('add') + '</button>');
+
+      /* ---------- SMOKE: silky ribbons rise from the coal in the photo, twist, and part around the visitor's hand ---------- */
+      const hero = $('hero'), ember = $('ember'), cv = $('smoke');
+      {
+        const c = cv.getContext('2d'); let W = 0, H = 0, sx = 0, sy = 0, mx = -999, my = -999, vx = 0, vy = 0, last = 0, acc = 0, t = 0; const RB = [0, 1, 2].map((i) => ({ i, p: [], ph: i * 2.1 }));
+        const size = () => { const r = hero.getBoundingClientRect(), e = ember.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) { if (Math.abs(r.width - W) > 1) { RB.forEach((R) => { R.p = []; }); last = 0; } W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); } sx = e.left - r.left + e.width * .5; sy = e.top - r.top + e.height * .5; };
+        hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (mx > -900) { vx = Math.max(-18, Math.min(18, x - mx)); vy = Math.max(-18, Math.min(18, y - my)); } mx = x; my = y; }); hero.addEventListener('pointerleave', () => { mx = -999; });
+        const sim = (dt) => { /* one small slice of time, so the smoke moves the same on a slow phone */
+          t += dt; const s = t / 1000, f = dt / 16.7, rise = Math.max(1.5, H / 420), w = Math.min(W, 620); acc += dt; const born = acc > 34; if (born) acc = 0;
+          for (const R of RB) { if (born) R.p.push({ x: sx + (R.i - 1) * w * .07 + Math.sin(s * 1.7 + R.ph) * 4, y: sy + (R.i % 2) * 14, vx: 0, a: 0, tw: s * .9 + R.ph });
+            for (const p of R.p) { p.a += dt / 1000; const h = Math.max(0, (sy - p.y) / H); p.vx += (Math.sin(s * .55 + p.y * .0085 + R.ph) * .055 + Math.sin(s * .23 + p.y * .021 + R.ph * 2) * .04) * h * 2.4 * f; const dx = p.x - mx, dy = p.y - my, m = Math.hypot(dx, dy), q = 120; if (m < q) { p.vx += (vx * .07 + dx / (m + 8) * .3) * (1 - m / q) * f; p.y += vy * .05 * (1 - m / q); } p.vx *= Math.pow(.978, f); p.x += p.vx * f; p.y -= rise * (.72 + .28 * Math.min(1, p.a)) * f; }
+            while (R.p.length && (R.p[0].y < -60 || R.p.length > 240)) R.p.shift(); } vx *= .86; vy *= .86; };
+        const step = (now) => {
+          size(); if (!last) for (let i = 0; i < 150; i++) sim(34); const gone = Math.min(400, now - (last || now)); last = now; for (let n = Math.ceil(gone / 34), i = 0; i < n; i++) sim(gone / n);
+          c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; c.lineWidth = 1.3; const s = t / 1000, w = Math.min(W, 620);
+          for (const R of RB) { const P = R.p; if (P.length < 4) continue;
+            for (let k = 0; k < 16; k++) { const g = k / 15 * 2 - 1; for (let j = P.length - 1; j > 9; j -= 10) { const mid = P[j - 5], h = Math.max(0, Math.min(1, (sy - mid.y) / (sy + 60))), al = Math.min(1, mid.a * 1.4) * Math.pow(1 - h, .7) * .2 * (1 - Math.abs(g) * .45); if (al < .004) continue; c.strokeStyle = 'rgba(226,216,204,' + al.toFixed(3) + ')'; c.beginPath(); for (let n = j; n >= j - 10 && n >= 0; n -= 2) { const p = P[n], hh = Math.max(0, (sy - p.y) / H), sp = (3 + hh * w * .19) * Math.cos(p.tw + hh * 5.2 + g * .8) * g, y = p.y + g * hh * 26; n === j ? c.moveTo(p.x + sp, y) : c.lineTo(p.x + sp, y); } c.stroke(); } } }
+          const glow = ember.lastElementChild; glow.style.opacity = (.6 + Math.sin(s * 2.1) * .14 + Math.sin(s * 5.3) * .08 + Math.sin(s * .7) * .16).toFixed(2);
+        };
+        if (MV.calm) { const still = () => { RB.forEach((R) => { R.p = []; }); last = 0; step(1); }; addEventListener('resize', still); requestAnimationFrame(still); } else MV.loop(hero, step);
+      }
+
+      /* ---------- SHOP: each photo clears as if smoke were lifting off it ---------- */
+      let kind = 'all', sort = '0', all = false;
+      const list = () => { const l = GOODS.filter((g) => kind === 'all' || g.k === kind); if (kind === 'all' && sort === '0') { const by = ['p', 'o', 'w', 'm', 'g'].map((k) => l.filter((g) => g.k === k)), o = []; for (let i = 0; o.length < l.length; i++) by.forEach((b) => b[i] && o.push(b[i])); return o; } return sort === '0' ? l : l.slice().sort((a, b) => (sort === '1' ? a.p - b.p : b.p - a.p)); };
+      const shop = () => {
+        const had = document.activeElement && document.activeElement.dataset.f, l = list(), cut = !all && l.length > 14 ? l.slice(0, 12) : l;
+        $('tabs').innerHTML = ['all', 'o', 'w', 'p', 'm', 'g'].map((k) => '<button type="button" class="chip" data-f="' + k + '" aria-pressed="' + (k === kind) + '">' + T('f.' + k) + '</button>').join(''); if (had) $('tabs').querySelector('[data-f="' + had + '"]').focus({ preventScroll: true });
+        $('sort').innerHTML = ['0', '1', '2'].map((v) => '<option value="' + v + '"' + (v === sort ? ' selected' : '') + '>' + T('sort.' + v) + '</option>').join('');
+        $('goods').innerHTML = cut.map((g) => { const low = g.o && Math.min(...g.o.map((o) => o[2])), from = g.o && g.o.some((o) => o[2] !== low); return '<article class="good"><button type="button" class="see" data-see="' + g.id + '"><span class="im"><img src="assets/img/' + g.id + '.jpg" width="800" height="996" loading="lazy" alt=""></span><span class="n">' + nameOf(g) + '</span></button><p class="p">' + (from ? both('من ', 'from ') : '') + qar(low || g.p) + (g.u ? ' <small>' + (/\d/.test(g.u) ? '· ' : both('لكل ', 'per ')) + both(...UNIT[g.u]) + '</small>' : '') + '</p>' + buy(g) + '</article>'; }).join('');
+        [...$('goods').children].forEach((a, i) => MV.seen(a, () => { if (!MV.calm) a.querySelector('img').animate([{ filter: 'blur(22px) brightness(1.9) saturate(.2)', transform: 'scale(1.16) translateY(5%)', opacity: .25 }, { filter: 'blur(0) brightness(1) saturate(1)', transform: 'none', opacity: 1 }], { duration: 1150, delay: (i % 4) * 110, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); }, .92));
+        $('more').parentElement.hidden = cut.length === l.length; $('more').textContent = both('عرض المنتجات كلها (' + l.length + ')', 'Show all ' + l.length + ' products');
+      };
+      $('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { kind = b.dataset.f; all = false; shop(); } });
+      $('sort').addEventListener('change', (e) => { sort = e.target.value; shop(); });
+      $('more').addEventListener('click', () => { all = true; shop(); $('goods').children[12].querySelector('button').focus({ preventScroll: true }); });
+
+      /* ---------- OIL BY THE TOLA: a drop falls and the bottle fills to the amount ---------- */
+      const OILS = [['asal', '#A8641C'], ['brsh', '#8A4A14'], ['oldc', '#5E2A0C'], ['naga', '#6B3410'], ['thai', '#B0752A'], ['sayu', '#94601F']], QT = [['ربع تولة', 'Quarter tola'], ['نصف تولة', 'Half tola'], ['ثلاثة أرباع التولة', 'Three quarters'], ['تولة', 'One tola']]; let oil = 'asal', qn = 1, level = 0;
+      const top = (n) => 372 - n * 48, BOT = 'M132 128V160C132 182 92 206 92 262V356Q92 388 124 388H236Q268 388 268 356V262C268 206 228 182 228 160V128Z';
+      const wave = (y, a, l) => { let d = 'M-80 ' + y; for (let x = -80; x < 460; x += l) d += 'q' + l / 4 + ' ' + -a + ' ' + l / 2 + ' 0t' + l / 2 + ' 0'; return d + 'V400H-80Z'; };
+      const flask = () => { $('flask').innerHTML = '<svg viewBox="40 0 280 410" role="img" aria-label="' + T('tl.d') + '"><defs><clipPath id="fk"><path d="' + BOT + '"/></clipPath><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs><path d="' + BOT + '" fill="#24211C"/><g clip-path="url(#fk)"><g id="liq"><path class="w1" opacity=".65"/><path class="w2"/></g><rect x="80" y="120" width="200" height="280" fill="url(#fg)"/></g><path id="drop" d="M180 0c7 11 11 16 11 22a11 11 0 01-22 0c0-6 4-11 11-22z" opacity="0"/><path d="' + BOT + '" fill="none" stroke="#B79C6C" stroke-width="2.5"/><rect x="122" y="112" width="116" height="18" rx="4" fill="#D99A2B"/>' + [1, 2, 3, 4].map((n) => '<path d="M246 ' + top(n) + 'h20" stroke="#F1EADF" stroke-width="2"/><text x="277" y="' + (top(n) + 6) + '" fill="#D3C8B5" font-size="19" font-family="IBM Plex Sans" text-anchor="start" direction="ltr">' + ['¼', '½', '¾', '1'][n - 1] + '</text>').join('') + '<path d="M112 262c0-34 20-48 30-64" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'; $('flask').querySelector('.w1').setAttribute('d', wave(0, 9, 150)); $('flask').querySelector('.w2').setAttribute('d', wave(5, 7, 110)); tint(); lay(0); };
+      const tint = () => { const h = OILS.find((o) => o[0] === oil)[1]; $('flask').querySelectorAll('.w1, .w2, #drop').forEach((p) => p.setAttribute('fill', h)); };
+      const lay = (t) => { const w = $('flask').querySelectorAll('.w1, .w2'); w[0].setAttribute('transform', 'translate(' + (Math.sin(t / 900) * 34) + ' ' + level + ')'); w[1].setAttribute('transform', 'translate(' + (Math.cos(t / 700) * -30) + ' ' + level + ')'); };
+      const pour = (n) => { const d = $('flask').querySelector('#drop'); if (MV.calm) return; for (let i = 0; i < Math.min(4, Math.max(1, n)); i++) d.animate([{ transform: 'translateY(18px) scale(.3)', opacity: 0 }, { transform: 'translateY(34px) scale(1)', opacity: 1, offset: .25, easing: 'cubic-bezier(.55,0,1,.45)' }, { transform: 'translateY(' + (top(qn) - 20) + 'px) scale(.9,1.15)', opacity: 1 }], { duration: 620, delay: i * 210 }); };
+      const counter = () => { const g = good(oil), had = document.activeElement && (document.activeElement.dataset.oil || document.activeElement.dataset.qt); $('oils').innerHTML = OILS.map((o) => '<button type="button" class="chip" data-oil="' + o[0] + '" aria-pressed="' + (o[0] === oil) + '">' + nameOf(good(o[0])).replace(/^دهن عود /, '').replace(/ oud oil$/, '') + '</button>').join(''); $('quarters').innerHTML = QT.map((q, i) => '<button type="button" class="chip" data-qt="' + (i + 1) + '" aria-pressed="' + (i + 1 === qn) + '">' + both(q[0], q[1]) + '</button>').join(''); if (had) document.querySelector('#tola [data-oil="' + had + '"], #tola [data-qt="' + had + '"]')?.focus({ preventScroll: true });
+        $('tlsum').innerHTML = nameOf(g) + both('، ', ', ') + both(QT[qn - 1][0], QT[qn - 1][1].toLowerCase()) + ' (' + T('tl.g') + ' ' + both(count(qn * 3, '', '', 'غرامات', 'غرامًا', 'غرام'), qn * 3 + ' grams') + ')<b>' + qar(g.p * qn) + '</b>'; };
+      if (MV.calm) level = top(qn) - 5; else { level = 400; let run = false, was = 0; MV.seen($('flask'), () => { run = true; pour(2); }, .75); MV.loop($('flask'), (t) => { const dt = Math.min(500, t - (was || t)); was = t; if (run) level += (top(qn) - 5 - level) * (1 - Math.pow(.955, dt / 16.7)); lay(t); }); }
+      $('tola').addEventListener('click', (e) => { const o = e.target.closest('[data-oil]'), q = e.target.closest('[data-qt]'); if (!o && !q) return; const was = qn; if (o) { oil = o.dataset.oil; tint(); if (!MV.calm) level = Math.min(level + 60, 400); } else qn = +q.dataset.qt; if (MV.calm) { level = top(qn) - 5; lay(0); } pour(o ? 2 : qn - was); counter(); MV.roll($('tlsum').querySelector('b')); });
+      $('tladd').addEventListener('click', () => { addTo(oil, 0, 0, qn); openBag(); }); flask(); document.addEventListener('langchange', flask);
+
+      /* ---------- PRODUCT ---------- */
+      let v = null; const start = (id, o) => ({ id, s: +o || 0, c: 0, n: 1, cn: '' });
+      const product = () => {
+        const g = good(v.id), had = document.activeElement && document.activeElement.dataset.v, row = (a, b) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>';
+        view.innerHTML = X + esc(T('bk.close')) + ICON + '<div class="pv"><img src="assets/img/' + shot(g.id, v.s) + '.jpg" width="800" height="996" alt="' + esc(nameOf(g)) + '"><div class="pv-t"><h2>' + nameOf(g) + '</h2><p class="p">' + qar(each([v.id, v.s, v.c, 1])) + '</p>' +
+          (g.o ? '<div class="tabs" role="group" aria-label="' + T('view.pick') + '">' + g.o.map((s, i) => '<button type="button" class="chip" data-v="s' + i + '" aria-pressed="' + (i === v.s) + '">' + both(s[0], s[1]) + '</button>').join('') + '</div>' : '') +
+          (worn(g) ? '<label class="fld">' + T('view.len') + '<select data-v="len">' + LENS.map((n) => '<option value="' + n + '"' + (n === v.s ? ' selected' : '') + '>' + lenName(n) + '</option>').join('') + '</select></label>' : '') +
+          (g.c ? '<div class="tabs" role="group" aria-label="' + T('view.col') + '">' + [0, 1].map((i) => '<button type="button" class="chip" data-v="c' + i + '" aria-pressed="' + (i === v.c) + '">' + T('col.' + i) + '</button>').join('') + '</div>' + (v.c ? '<label class="fld">' + T('col.q') + '<input id="vcol" maxlength="30" autocomplete="off" aria-describedby="vcolh" value="' + esc(v.cn) + '"></label><p class="hint" id="vcolh" role="status">' + T('col.hint') + '</p>' : '') : '') +
+          (g.t ? '<p>' + g.t[LG()] + '</p>' : '') + '<dl>' + row(T('view.type'), both(...KIND[g.k])) + (g.u && !g.o ? row(T('view.unit'), both(...UNIT[g.u])) : '') + (g.s ? row(T('view.set'), g.s) : '') + (g.m ? row(T('view.code'), g.m) : '') + '</dl>' + '<a class="link" href="https://www.instagram.com/p/' + g.ig + '/" target="_blank" rel="noopener">' + T('view.ig') + '</a>' +
+          '<div class="pv-add"><span class="qty"><button type="button" data-v="-" aria-label="' + T('less') + '">−</button><b aria-live="polite">' + v.n + '</b><button type="button" data-v="+" aria-label="' + T('plus') + '">+</button></span><button type="button" class="btn btn-primary" data-v="add">' + T('add') + '</button></div></div></div>';
+        if (had) view.querySelector('[data-v="' + had + '"]')?.focus();
+      };
+      view.addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (!b) return; const a = b.dataset.v; if (a === 'add') { if (v.c && v.cn.length < 2) { $('vcolh').textContent = T('col.err'); $('vcolh').classList.add('bad'); $('vcol').focus(); return; } view.close(); addTo(v.id, v.s, v.c ? v.cn : 0, v.n); openBag(); return; } if (a === '+') v.n = Math.min(20, v.n + 1); else if (a === '-') v.n = Math.max(1, v.n - 1); else v[a[0]] = +a[1]; product(); });
+      view.addEventListener('input', (e) => { if (e.target.id === 'vcol') v.cn = e.target.value.trim(); });
+      view.addEventListener('change', (e) => { if (e.target.dataset.v === 'len') v.s = +e.target.value; });
+
+      /* ---------- BAG ---------- */
+      const draw = () => {
+        const n = pieces(BAG); document.querySelectorAll('[data-bag]').forEach((b) => { b.textContent = T('bag.t') + (n ? ' (' + n + ')' : ''); });
+        const f = document.activeElement && bag.contains(document.activeElement) && document.activeElement.dataset.q;
+        bag.innerHTML = '<div class="bag-h"><h2>' + T('bag.t') + '</h2>' + X + esc(T('bk.close')) + ICON + '</div><div class="bag-l">' + (BAG.length ? '<ul>' + BAG.map((l, i) => { const g = good(l[0]); return '<li><img src="assets/img/' + shot(l[0], l[1]) + '.jpg" width="76" height="95" alt=""><div><h3>' + nameOf(g) + '</h3><p>' + (detail(l) ? detail(l) + '<br>' : '') + qar(each(l) * l[3]) + '</p><div class="r"><span class="qty"><button type="button" data-q="' + i + '-" aria-label="' + esc(T('less') + ': ' + nameOf(g)) + '">−</button><b>' + l[3] + '</b><button type="button" data-q="' + i + '+" aria-label="' + esc(T('plus') + ': ' + nameOf(g)) + '">+</button></span><button type="button" class="link" data-q="' + i + 'x" aria-label="' + esc(T('bag.rm') + ': ' + nameOf(g)) + '">' + T('bag.rm') + '</button></div></div></li>'; }).join('') + '</ul>' : '<div class="none"><p>' + T('bag.none') + '</p><button type="button" class="btn btn-ghost" data-shop>' + T('bag.go') + '</button></div>') + '</div>' +
+          (BAG.length ? '<div class="bag-f"><p class="t"><span>' + T('bag.total') + '</span><span>' + qar(sumOf(BAG)) + '</span></p><p class="hint">' + T('bag.ship') + '</p><button type="button" class="btn btn-primary" data-book>' + T('bag.out') + '</button></div>' : '');
+        if (f) (bag.querySelector('[data-q="' + f + '"]') || bag.querySelector('[data-x]')).focus();
+      };
+      const openBag = () => { if (!bag.open) { bag.showModal(); const l = bag.querySelector('li:last-child img'); if (l && !MV.calm) l.animate([{ transform: 'translateY(-60px) rotate(-8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, delay: 160, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); MV.roll(bag.querySelector('.t span:last-child')); } };
+      bag.addEventListener('click', (e) => {
+        const q = e.target.closest('[data-q]'); if (q) { const b = BAG.map((l) => l.slice()), i = parseInt(q.dataset.q, 10), a = q.dataset.q.slice(-1); b[i][3] = a === 'x' ? 0 : Math.min(20, b[i][3] + (a === '+' ? 1 : -1)); setBag(b); return; }
+        if (e.target.closest('[data-shop]')) { bag.close(); $('shop').scrollIntoView(); } else if (e.target.closest('[data-book]')) bag.close();
+      });
+      [view, bag].forEach((d) => d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-x]')) d.close(); }));
+      document.addEventListener('click', (e) => { const a = e.target.closest('[data-add]'), s = e.target.closest('[data-see]'), b = e.target.closest('[data-bag]');
+        if (a) { addTo(a.dataset.add, 0, 0, 1); openBag(); } else if (s) { v = start(s.dataset.see, s.dataset.o); product(); view.showModal(); } else if (b) { if (b.closest('#menu')) document.querySelector('[data-menu-close]').click(); openBag(); } });
+      document.addEventListener('bag', draw); document.addEventListener('langchange', () => { shop(); counter(); draw(); if (view.open) product(); });
+    })();
+
+    const WAYS = [['home', 'توصيل داخل عُمان، مجانًا', 'Delivery in Oman, free'], ['ship', 'شحن إلى خارج عُمان', 'Shipping abroad'], ['shop', 'استلام من محل بركة الموز', 'Pick up in Birkat Al Mouz']], wayName = (id) => { const w = WAYS.find((x) => x[0] === id); return w ? both(w[1], w[2]) : ''; };
+    const BK = {
+      key: 'cambodi-orders', prefix: 'CB', name: 'Cambodi Oud, Birkat Al Mouz', utc: 4, reach: 30,
+      phone: { re: /^([279]\d{7}|\d{10,14})$/, norm: (d) => d.replace(/^00/, '').replace(/^968(?=\d{8}$)/, ''), hint: '9xxxxxxx', test: '91234567' },
+      blank: () => ({ items: [], way: null, addr: '' }), enter: (S) => { S.items = BAG.map((l) => l.slice()); }, saved: () => setBag([]),
+      dayKey: (S) => (S.way === 'shop' ? 'bk.qday' : 'bk.qcall'), open: () => true, slots: () => Array.from({ length: 15 }, (x, i) => i + 8), minutes: () => 30, title: (k) => k.items.map((l) => nameOf(good(l[0])) + ' × ' + l[3]).join(both('، ', ', ')), place: (k) => (k.way === 'shop' ? wayName('shop') : k.addr),
+      steps: [
+        { id: 'way', key: 'bk.s1', ok: (S) => S.items.length > 0 && !!S.way && (S.way === 'shop' || S.addr.trim().length > 4), err: (S) => (S && S.way ? 'bk.errA' : 'bk.err1'),
+          html: (S, H) => '<fieldset aria-labelledby="bk-q">' + H.q('bk.q1') + '<div class="opts">' + WAYS.map((w) => H.opt('bk-way', w[0], S.way === w[0], both(w[1], w[2]))).join('') + '</div></fieldset>' + (S.way && S.way !== 'shop' ? '<div class="bk-field"><label for="bk-addr">' + T(S.way === 'ship' ? 'bk.city' : 'bk.addr') + '</label><input id="bk-addr" name="bk-addr" autocomplete="street-address" aria-describedby="bk-err" placeholder="' + esc(T(S.way === 'ship' ? 'bk.cityPh' : 'bk.addrPh')) + '" value="' + esc(S.addr) + '"></div>' : ''),
+          change: (t, S) => { if (t.name === 'bk-addr') { S.addr = t.value; return false; } S.way = t.value; return true; },
+          sum: (k) => wayName(k.way) + (k.way !== 'shop' ? '<span class="bk-line"><small>' + esc(k.addr) + '</small></span>' : '') + k.items.map((l) => '<span class="bk-line">' + nameOf(good(l[0])) + ' × ' + l[3] + ' <small>· ' + (detail(l) ? detail(l) + ' · ' : '') + qar(each(l) * l[3]) + '</small></span>').join('') + '<span class="bk-line bk-total">' + T('bag.total') + ': ' + qar(sumOf(k.items)) + '</span>' + (k.way === 'ship' ? '<span class="bk-line"><small>' + T('bag.ship') + '</small></span>' : '') },
+        { id: 'time', key: 'bk.s2' }, { id: 'you', key: 'bk.s3' }
+      ]
+    };
+
+    /* ---------- BOOKING: finishes here, on the site. At launch, store() posts to the business's own calendar. ---------- */
+    (function () {
+      const box = document.getElementById('booking'), $ = (s) => box.querySelector(s), STEPS = BK.steps, LAST = STEPS.length, AT = STEPS.findIndex((s) => s.id === 'time') + 1;
+      const panel = $('.bk-panel'), body = $('.bk-body'), nav = $('.bk-steps'), err = $('.bk-err'), back = $('[data-bk-back]'), next = $('[data-bk-next]'), final = $('[data-bk-final]'), done = $('[data-bk-done]');
+      nav.style.gridTemplateColumns = 'repeat(' + LAST + ', 1fr)';
+      const pad = (v) => String(v).padStart(2, '0');
+      const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      const fromIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+      const fmt = (d, o) => new Intl.DateTimeFormat(LG() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', o).format(d);
+      const blank = () => Object.assign({ day: null, time: null, name: '', phone: '', note: '', ref: null }, BK.blank());
+      let S = blank(), step = 1, view = 'flow', opener = null, sure = null, month = null, mem = [], calUrls = [];
+      /* Upcoming bookings on this device, soonest first */
+      const load = () => { let l = mem; try { l = JSON.parse(localStorage.getItem(BK.key)) || []; } catch (e) {} const t = iso(new Date()); return [].concat(l).filter((b) => b && b.day >= t).sort((a, b) => (a.day + pad(a.time)).localeCompare(b.day + pad(b.time))); };
+      const store = (l) => { mem = l; try { l.length ? localStorage.setItem(BK.key, JSON.stringify(l)) : localStorage.removeItem(BK.key); } catch (e) {} mine(); };
+      const mine = () => document.querySelectorAll('[data-mybk]').forEach((b) => { b.hidden = !load().length; });
+
+      const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+      const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+      const slots = (day) => { const n = new Date(), all = BK.slots(S, fromIso(day)); return iso(n) === day ? all.filter((h) => h >= n.getHours() + 2) : all; };
+      const open = (d) => d >= plus(today(), BK.lead || 0) && d <= plus(today(), BK.reach || 60) && BK.open(d, S) && slots(iso(d)).length > 0;
+      const firstDay = () => { for (let i = BK.lead || 0; i <= (BK.reach || 60); i++) if (open(plus(today(), i))) return plus(today(), i); return today(); };
+      const days = () => { const out = []; for (let i = 0; out.length < 14 && i < 40; i++) { const d = plus(today(), i); if (open(d)) out.push(d); } return out; };
+      const timeText = (v) => (((+v + 11) % 12) + 1) + ':00 ' + (LG() === 'ar' ? (+v < 12 ? 'ص' : 'م') : (+v < 12 ? 'am' : 'pm'));
+      const whenText = (k) => fmt(fromIso(k.day), { weekday: 'long', day: 'numeric', month: 'long' }) + (LG() === 'ar' ? '، ' : ', ') + timeText(k.time);
+      const digits = (s) => BK.phone.norm(s.replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 1632).replace(/[^\d]/g, ''));
+      const phoneOk = () => BK.phone.re.test(digits(S.phone));
+      const okTime = () => !!S.day && !!S.time && open(fromIso(S.day)) && slots(S.day).includes(+S.time);
+      const ok = (n) => { const st = STEPS[n - 1]; return st.id === 'time' ? okTime() : st.id === 'you' ? S.name.trim().length > 1 && phoneOk() : st.ok(S); };
+      const reach = (n) => { for (let i = 1; i < n; i++) if (!ok(i)) return false; return true; };
+      const firstOpen = () => { for (let i = 1; i < LAST; i++) if (!ok(i)) return i; return LAST; };
+
+      const opt = (name, value, on, inner, cls, type, off) => '<label class="opt ' + (cls || '') + '"><input type="' + (type || 'radio') + '" name="' + name + '" value="' + esc(value) + '"' + (on ? ' checked' : '') + (off ? ' disabled' : '') + '><span>' + inner + '</span></label>';
+      const q = (k, id) => '<p class="bk-q" id="' + (id || 'bk-q') + '" tabindex="-1">' + T(k) + '</p>';
+      const H = { opt, q, fmt };
+      const sum = (edit, k = S) => '<div class="bk-sum"><dl>' + STEPS.map((st, i) => [i + 1, T(st.key), st.id === 'time' ? whenText(k) : st.id === 'you' ? esc(k.name.trim()) + ' · <bdi dir="ltr">' + digits(k.phone) + '</bdi>' + (k.note.trim() ? '<span class="bk-line"><small>' + esc(k.note.trim()) + '</small></span>' : '') : st.sum(k)]).filter((r) => !edit || r[0] !== LAST).map(([n, t, v]) =>
+        '<div><dt>' + t + '</dt><dd>' + v + '</dd>' + (edit ? '<button type="button" class="bk-edit" data-bk-go="' + n + '" aria-label="' + esc(T('bk.edit') + ': ' + t) + '">' + T('bk.edit') + '</button>' : '') + '</div>').join('') + '</dl></div>';
+      const field = (id, k, input) => '<div class="bk-field"><label for="' + id + '">' + T(k) + '</label>' + input + '</div>';
+
+      const utc = (day, h) => { const [y, m, d] = day.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, h - BK.utc)); };
+      const stamp = (d) => d.toISOString().replace(/[-:]|\.\d+/g, '');
+      function ics(k) {
+        const safe = (s) => s.replace(/([,;])/g, '\\$1');
+        const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + BK.name + '//Booking//EN', 'BEGIN:VEVENT', 'UID:' + k.ref + '@' + BK.key, 'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(utc(k.day, +k.time)), 'DURATION:PT' + BK.minutes(k) + 'M', 'SUMMARY:' + safe(BK.name + ': ' + BK.title(k)), 'LOCATION:' + safe(BK.place(k)), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        const u = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); calUrls.push(u); return u;
+      }
+      const card = (k) => '<div class="bk-card"><p>' + T('bk.ref') + ': <bdi class="bk-ref" dir="ltr">' + k.ref + '</bdi></p>' + sum(false, k) + '<div class="bk-acts">' + (sure === k.ref
+        ? '<button type="button" class="link" data-bk-cancel="' + k.ref + '">' + T('bk.sure') + '</button><button type="button" class="link" data-bk-keep>' + T('bk.keep') + '</button>'
+        : '<a class="link" download="' + BK.key + '.ics" href="' + ics(k) + '">' + T('bk.cal') + '</a><button type="button" class="link" data-bk-change="' + k.ref + '">' + T('bk.change') + '</button><button type="button" class="link" data-bk-cancel="' + k.ref + '">' + T('bk.cancel') + '</button>') + '</div></div>';
+      const strip = () => { const t0 = iso(new Date()), t1 = iso(plus(today(), 1)); return '<div class="days">' + days().map((d) => { const v = iso(d); return opt('bk-day', v, S.day === v, '<small>' + (v === t0 ? T('bk.today') : v === t1 ? T('bk.tomorrow') : fmt(d, { weekday: LG() === 'ar' ? 'long' : 'short' })) + '</small><b>' + d.getDate() + '</b><small>' + fmt(d, { month: 'short' }) + '</small>', 'day'); }).join('') + '</div>'; };
+      const grid = () => {
+        const base = today(), m = month || (S.day ? fromIso(S.day) : firstDay()), first = new Date(m.getFullYear(), m.getMonth(), 1), last = new Date(m.getFullYear(), m.getMonth() + 1, 0), end = plus(base, BK.reach);
+        const wk = [0, 1, 2, 3, 4, 5, 6].map((i) => '<small>' + fmt(new Date(2026, 1, 1 + i), { weekday: LG() === 'ar' ? 'long' : 'short' }) + '</small>').join('');
+        let cells = '<i></i>'.repeat(first.getDay()); for (let i = 1; i <= last.getDate(); i++) { const d = new Date(m.getFullYear(), m.getMonth(), i), v = iso(d); cells += opt('bk-day', v, S.day === v, '<b>' + i + '</b>', 'cell', 'radio', !open(d)); }
+        const arrow = (dir, off) => '<button type="button" class="bk-x" data-bk-month="' + dir + '"' + (off ? ' disabled' : '') + ' aria-label="' + T(dir < 0 ? 'bk.prevM' : 'bk.nextM') + '"><svg class="icon-forward" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg></button>';
+        return '<div class="cal"><div class="cal-top">' + arrow(-1, first <= base) + '<b>' + fmt(first, { month: 'long', year: 'numeric' }) + '</b>' + arrow(1, last >= end) + '</div><div class="cal-wk" aria-hidden="true">' + wk + '</div><div class="cal-grid">' + cells + '</div></div>';
+      };
+      function html() {
+        const st = STEPS[step - 1];
+        if (view === 'gone') return '<div class="bk-done">' + q('bk.gone') + '</div>';
+        if (view !== 'flow') return '<div class="bk-done">' + q(view === 'done' ? 'bk.doneT' : 'bk.mineT') + (view === 'done' ? [S] : load()).map(card).join('') + '<p class="hint bk-demo">' + T('bk.demo') + '</p></div>';
+        if (st.id === 'time') return '<fieldset aria-labelledby="bk-q">' + q(BK.dayKey ? BK.dayKey(S) : 'bk.qday') + (BK.calendar ? grid() : strip()) + '</fieldset><div id="bk-times"></div><p class="hint">' + (BK.timeNote ? BK.timeNote(S) : '') + T('bk.sample') + '</p>';
+        if (st.id !== 'you') return st.html(S, H);
+        return '<div class="bk-field"><label class="bk-q" id="bk-q" for="bk-name" tabindex="-1">' + T('bk.qname') + '</label><input id="bk-name" name="name" autocomplete="name" aria-describedby="bk-err" value="' + esc(S.name) + '"></div>' +
+          field('bk-phone', 'bk.phone', '<input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="bk-err" placeholder="' + BK.phone.hint + '" value="' + esc(S.phone) + '">') +
+          field('bk-note', 'bk.note', '<textarea id="bk-note" name="note" rows="2" placeholder="' + esc(T('bk.notePh')) + '">' + esc(S.note) + '</textarea>') +
+          '<p class="bk-gh">' + T('bk.summary') + '</p>' + sum(true) + '<p class="hint bk-demo">' + T('bk.demo') + '</p>';
+      }
+      function times() { const h = $('#bk-times'); if (h) h.innerHTML = !S.day ? '' : '<fieldset aria-labelledby="bk-qt">' + q('bk.qtime', 'bk-qt') + '<div class="opts">' + slots(S.day).map((x) => opt('bk-time', String(x), S.time === String(x), timeText(x))).join('') + '</div></fieldset>'; }
+      function steps() { nav.hidden = view !== 'flow'; nav.innerHTML = STEPS.map((st, i) => { const n = i + 1; return '<li><button type="button" class="bk-step' + (n !== step && ok(n) && reach(n) ? ' is-done' : '') + '" data-bk-go="' + n + '"' + (n === step ? ' aria-current="step"' : '') + (reach(n) ? '' : ' disabled') + '>' + T(st.key) + '</button></li>'; }).join(''); }
+      function render() {
+        calUrls.splice(0).forEach((u) => URL.revokeObjectURL(u)); steps(); body.innerHTML = html(); times();
+        const flow = view === 'flow'; back.hidden = !flow || step === 1; next.hidden = !flow || step === LAST; final.hidden = !flow || step !== LAST; done.hidden = flow;
+      }
+      const focusQ = () => { body.scrollTop = 0; $('#bk-q')?.focus({ preventScroll: true }); };
+      const go = (n) => { if (n < 1 || n > LAST || !reach(n)) return; if (S.day && !okTime() && n >= AT) { S.time = null; if (!open(fromIso(S.day))) S.day = null; if (n > AT) n = AT; } step = n; err.textContent = ''; render(); focusQ(); };
+      function show(from) { opener = from; err.textContent = ''; sure = null; box.hidden = false; document.body.style.overflow = 'hidden'; render(); focusQ(); }
+      function close() { box.hidden = true; document.body.style.overflow = ''; if (opener && opener.offsetParent !== null) opener.focus({ preventScroll: true }); else [...document.querySelectorAll('[data-menu-open], .tools [data-book]')].find((x) => x.offsetParent !== null)?.focus({ preventScroll: true }); }
+      const fresh = () => { const old = S; S = blank(); S.name = old.name; S.phone = old.phone; };
+
+      document.addEventListener('click', (e) => {
+        const m = e.target.closest('[data-mybk]');
+        if (m) { view = 'mine'; show(m); return; }
+        const b = e.target.closest('[data-book]');
+        if (!b || box.contains(b)) return;
+        if (view !== 'flow' || S.ref) fresh();
+        view = 'flow'; BK.enter(S, b); step = BK.start || firstOpen(); show(b);
+      });
+      box.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.name === 'bk-day') { S.day = t.value; if (S.time && !slots(S.day).includes(+S.time)) S.time = null; times(); $('#bk-times').scrollIntoView({ block: 'nearest' }); }
+        else if (t.name === 'bk-time') S.time = t.value;
+        else if (STEPS[step - 1].change && STEPS[step - 1].change(t, S, box)) { const top = body.scrollTop, id = t.name + t.value; render(); body.scrollTop = top; [...box.querySelectorAll('input, select')].find((x) => x.name + x.value === id)?.focus({ preventScroll: true }); }
+        err.textContent = ''; steps();
+      });
+      box.addEventListener('input', (e) => { const k = { 'bk-name': 'name', 'bk-phone': 'phone', 'bk-note': 'note' }[e.target.id]; if (k) { S[k] = e.target.value; err.textContent = ''; e.target.removeAttribute('aria-invalid'); } });
+      const why = (n) => { const st = STEPS[n - 1]; return T(st.id === 'time' ? (S.day ? 'bk.errTime' : 'bk.errDay') : st.err(S)); };
+      box.addEventListener('click', (e) => {
+        const at = (s) => e.target.closest(s), g = at('[data-bk-go]');
+        if (g) { if (!g.disabled) go(+g.dataset.bkGo); return; }
+        if (at('[data-bk-close]')) return close();
+        if (at('[data-bk-back]')) return go(step - 1);
+        const mo = at('[data-bk-month]');
+        if (mo) { const m = month || (S.day ? fromIso(S.day) : firstDay()); month = new Date(m.getFullYear(), m.getMonth() + +mo.dataset.bkMonth, 1); render(); $('[data-bk-month="' + mo.dataset.bkMonth + '"]').focus(); return; }
+        const ch = at('[data-bk-change]'), cx = at('[data-bk-cancel]');
+        if (ch) { S = Object.assign(blank(), load().find((x) => x.ref === ch.dataset.bkChange) || S); if (!okTime()) S.day = S.time = null; view = 'flow'; return go(AT); }
+        if (at('[data-bk-keep]')) { sure = null; err.textContent = ''; return render(); }
+        if (cx) {
+          const ref = cx.dataset.bkCancel;
+          if (sure !== ref) { sure = ref; render(); $('[data-bk-cancel="' + ref + '"]').focus(); return; }
+          store(load().filter((x) => x.ref !== ref)); fresh(); sure = null; err.textContent = ''; view = view === 'mine' && load().length ? 'mine' : 'gone'; render(); focusQ(); return;
+        }
+        if (at('[data-bk-next]')) { if (!ok(step)) { err.textContent = why(step); return; } return go(step + 1); }
+        if (at('[data-bk-final]')) {
+          if (!reach(LAST)) { const n = firstOpen(); go(n); err.textContent = why(n); return; }
+          if (!ok(LAST)) { const noName = S.name.trim().length < 2; err.textContent = T(noName ? 'bk.errName' : 'bk.errPhone'); const bad = $(noName ? '#bk-name' : '#bk-phone'); bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
+          S.ref = S.ref || BK.prefix + '-' + Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '7');
+          const old = load().some((x) => x.ref === S.ref); store(load().filter((x) => x.ref !== S.ref).concat(Object.assign({}, S))); if (!old) BK.saved(); view = 'done'; sure = null; render(); focusQ();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (box.hidden) return;
+        if (e.key === 'Escape') return close();
+        if (e.key !== 'Tab') return;
+        const f = [...panel.querySelectorAll('button, a[href], input, textarea, select')].filter((x) => !x.disabled && x.offsetParent !== null), a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      });
+      document.addEventListener('langchange', () => { if (!box.hidden) render(); });
+      mine();
+    })();
+
+    /* ---------- MENU AND PHONE BAR ---------- */
+    (function () {
+      const menu = document.getElementById('menu'), open = document.querySelector('[data-menu-open]');
+      const set = (on) => { menu.hidden = !on; open.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; if (on) menu.querySelector('[data-menu-close]').focus(); };
+      open.addEventListener('click', () => set(true));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a, [data-menu-close], [data-book]')) { set(false); if (e.target.closest('[data-menu-close]')) open.focus(); } }, true);
+      document.addEventListener('keydown', (e) => {
+        if (menu.hidden) return;
+        if (e.key === 'Escape') { set(false); open.focus(); }
+        if (e.key === 'Tab') { const f = [...menu.querySelectorAll('button, a')], a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      });
+      const bar = document.querySelector('[data-phonebar]'), cta = document.querySelector('.hero .cta');
+      const sync = () => { const on = cta.getBoundingClientRect().bottom < 60; bar.classList.toggle('on', on); document.body.classList.toggle('bar-on', on && innerWidth < 900); };
+      addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    })();
+
+    /* ---------- ENGINE (keep) ---------- */
+    (function () {
+      const root = document.documentElement;
+      const LANGS = Object.keys(I18N);
+      const DEFAULT = root.dataset.defaultLang || LANGS[0];
+      const RTL = ['ar', 'fa', 'he', 'ur'];
+      const missing = new Set();
+
+      // Fail loudly during the build if a key exists in one language but not the other.
+      LANGS.forEach((a) => LANGS.forEach((b) => Object.keys(I18N[a]).forEach((k) => { if (!(k in I18N[b])) missing.add(b + ':' + k); })));
+      if (missing.size) console.error('[i18n] keys missing in one language:', [...missing]);
+
+      const t = (lang, key) => {
+        const v = I18N[lang] && I18N[lang][key];
+        if (v == null) { console.error('[i18n] missing', lang, key); return null; }
+        return v;
+      };
+      const pick = () => {
+        const q = new URLSearchParams(location.search).get('lang');
+        if (LANGS.includes(q)) return q;
+        try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+        return DEFAULT;
+      };
+      const apply = (lang) => {
+        root.lang = lang;
+        root.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-i18n]').forEach((el) => { const v = t(lang, el.dataset.i18n); if (v != null) el.textContent = v; });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => { const v = t(lang, el.dataset.i18nHtml); if (v != null) el.innerHTML = v; });
+        document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+          el.dataset.i18nAttr.split(';').forEach((pair) => {
+            const [attr, key] = pair.split(':').map((s) => s && s.trim());
+            if (!attr || !key) return;
+            const v = t(lang, key);
+            if (v != null) el.setAttribute(attr, v);
+          });
+        });
+        // WhatsApp links carry a prefilled message in the visitor's language: <a data-wa="wa.key">
+        document.querySelectorAll('[data-wa]').forEach((a) => {
+          const msg = t(lang, a.dataset.wa);
+          a.href = 'https://wa.me/' + WHATSAPP + (msg ? '?text=' + encodeURIComponent(msg) : '');
+        });
+        // The switch always shows the OTHER language, written in that language.
+        const other = LANGS.find((l) => l !== lang) || lang;
+        document.querySelectorAll('[data-lang-toggle]').forEach((b) => {
+          b.textContent = other === 'ar' ? 'عربي' : 'English';
+          b.lang = other;
+          b.setAttribute('aria-label', other === 'ar' ? 'التحويل إلى العربية' : 'Switch to English');
+        });
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        try { const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+      };
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-lang-toggle]');
+        if (b) apply(b.lang || (root.lang === 'ar' ? 'en' : 'ar'));
+      });
+      apply(pick());
+
+      /* In-page links scroll by script, so they work everywhere: on the live site, in file and data: previews and in embedded views.
+         Our own short glide (at most 0.7 s) instead of the browser's smooth scroll, which can wait or take 2 s on long pages.
+         It re-measures the target every frame (images loading above it cannot make it miss), stops if the visitor scrolls,
+         and a timer guarantees the landing even where animation frames are paused. Links in the phone menu jump at once. */
+      let glideFrame = 0, glideTimer = 0;
+      const glideTo = (getY, instant) => {
+        cancelAnimationFrame(glideFrame); clearTimeout(glideTimer);
+        const start = scrollY, dist = Math.abs(getY() - start);
+        if (instant || dist < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, getY()); return; }
+        const dur = Math.min(700, 280 + dist * 0.06), t0 = performance.now();
+        const stop = () => { cancelAnimationFrame(glideFrame); clearTimeout(glideTimer); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+        addEventListener('wheel', stop, { passive: true });
+        addEventListener('touchstart', stop, { passive: true });
+        const frame = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          scrollTo(0, start + (getY() - start) * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) glideFrame = requestAnimationFrame(frame); else stop();
+        };
+        glideFrame = requestAnimationFrame(frame);
+        glideTimer = setTimeout(() => { stop(); scrollTo(0, getY()); }, dur + 150);
+      };
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = decodeURIComponent(a.getAttribute('href').slice(1));
+        const target = id && document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        const head = document.querySelector('.site-header, header');
+        const targetY = () => {
+          const offset = head && getComputedStyle(head).position === 'sticky' ? head.getBoundingClientRect().height + 12 : 12;
+          const max = document.documentElement.scrollHeight - innerHeight;
+          return Math.min(max, Math.max(0, target.getBoundingClientRect().top + scrollY - offset));
+        };
+        glideTo(targetY, !!a.closest('#menu, [data-menu], [role="dialog"]'));
+        try { history.pushState(null, '', '#' + id); } catch (err) {}
+        if (!target.matches('a, button, input, select, textarea, [tabindex]')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+
+      document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+      const note = document.querySelector('[data-concept-banner]');
+      try { if (note && sessionStorage.getItem('conceptDismissed')) note.hidden = true; } catch (e) {}
+      document.querySelector('[data-concept-dismiss]')?.addEventListener('click', () => {
+        note.hidden = true;
+        try { sessionStorage.setItem('conceptDismissed', '1'); } catch (e) {}
+      });
+
+      // Safe reveal: IntersectionObserver, plus a scroll check so nothing stays hidden after fast scrolls,
+      // anchor jumps, or elements added later by script (the sweep re-queries every time).
+      const show = (el) => el.classList.add('is-in');
+      const pending = () => document.querySelectorAll('.reveal:not(.is-in)');
+      if (!('IntersectionObserver' in window)) { pending().forEach(show); return; }
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }),
+        { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+      pending().forEach((el) => io.observe(el));
+      let ticking = false;
+      const sweep = () => { ticking = false; pending().forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) show(el); }); };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
+      addEventListener('hashchange', sweep);
+      addEventListener('load', sweep);
+    })();
+  </script>
+</body>
+</html>
